@@ -7,6 +7,18 @@ interface Props extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
+const Underline = () => (
+  <span
+    aria-hidden="true"
+    className="
+      absolute -bottom-0.5 left-0
+      h-px w-0 bg-accent rounded-full
+      group-hover:w-full group-focus-visible:w-full
+      transition-[width] duration-300 ease-out
+    "
+  />
+);
+
 const Link = ({
   href,
   className = "",
@@ -15,18 +27,6 @@ const Link = ({
   withPadding = false,
   ...rest
 }: Props) => {
-  const Underline = () => (
-    <span
-      aria-hidden
-      className="
-        absolute -bottom-0.5 left-0
-        h-px w-0 bg-accent rounded-full
-        group-hover:w-full group-focus-visible:w-full
-        transition-[width] duration-300 ease-out
-      "
-    />
-  );
-
   if (withPadding) {
     return (
       <a

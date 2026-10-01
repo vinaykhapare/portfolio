@@ -1,14 +1,14 @@
 import { ExperienceSectionType } from '@/lib/types/sections';
 
 export const experienceSection: ExperienceSectionType = {
-  title: "where i've worked",
+  title: "Where I've worked",
   experiences: [
     {
       company: 'Maximus Infoware',
       companyUrl: 'https://www.maximusinfoware.in/',
       role: 'Software Developer Intern',
       started: 'dec 2025',
-      upto: 'current',
+      upto: 'May 2026',
       tasks: [
         'Working in the FinTech domain on banking reconciliation systems used for financial transaction processing.',
         'Developing backend services using .NET and building frontend interfaces with React.',

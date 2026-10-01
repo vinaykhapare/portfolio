@@ -3,9 +3,7 @@ import { Direction } from '@/lib/types';
 import { Variants } from 'framer-motion';
 
 /**
- * Make component fade in from opacity 0 to opacity 1
- * @param {number} [delay=0] - in seconds
- * @returns {Variants} Variants
+ * Fade-in animation variant
  */
 export const fadeIn = (delay = 0): Variants => ({
   hidden: {
@@ -14,26 +12,20 @@ export const fadeIn = (delay = 0): Variants => ({
   show: {
     opacity: 1,
     transition: {
-      type: 'spring',
-      duration: 1.25,
+      duration: 0.5,
       delay,
+      ease: [0.16, 1, 0.3, 1],
     },
   },
 });
 
 /**
- * Makes component slide in from given direction
- * @param {number} [object.delay=0] - delay in seconds
- * @param {Direction} [object.direction="up"] - The direction from which the component should slide in
- * @param {number} [object.offset=10] - The offset from which components should slide in
- * @param {number} [object.duration] - Transition's duration
- * @returns {Variants} Variants
+ * Slide-in from direction
  */
-
 export const slideIn = ({
   delay = 0,
   direction = 'up',
-  offset = 10,
+  offset = 12,
 }: {
   delay?: number;
   direction?: Direction;
@@ -51,8 +43,8 @@ export const slideIn = ({
       opacity: 1,
       transition: {
         type: 'spring',
-        stiffness: 300,
-        damping: 20,
+        stiffness: 350,
+        damping: 24,
         delay,
       },
     },
@@ -60,27 +52,17 @@ export const slideIn = ({
 };
 
 /**
- * Slide's component in up direction
- * @param {number} [object.delay=0] - The transition's delay
- * @param {number} [object.duration=1.25] - Duration of transition
- * @param {number} [object.offset=20] -  The offset from which components should slide in
- * @returns {Variants} Variants
+ * Slide-up animation variant
  */
-// slideIn({
-//   delay,
-//   duration,
-//   offset,
-// });
-
 export const slideUp = ({
   delay = 0,
-  duration = 1.25,
+  duration = 0.5,
   offset = 20,
 }: {
   delay?: number;
   duration?: number;
   offset?: number;
-}): Variants => ({
+} = {}): Variants => ({
   hidden: {
     y: offset,
     opacity: 0,
@@ -89,46 +71,45 @@ export const slideUp = ({
     opacity: 1,
     y: 0,
     transition: {
-      type: 'spring',
-      delay,
       duration,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
     },
   },
 });
 
-// * SECTION VARIANTS
-
-// * For sections
-
+/**
+ * Smooth section animation without artificial lag
+ */
 export const sectionVariants = slideUp({
-  delay: 0.5,
-  duration: 1.75,
-  offset: 50,
+  delay: 0.05,
+  duration: 0.6,
+  offset: 24,
 });
 
 export const getSectionAnimation = {
   variants: sectionVariants,
   initial: 'hidden',
   whileInView: 'show',
-  viewport: { once: true },
+  viewport: { once: true, amount: 0.1 },
 };
 
-// * For projects
-
+/**
+ * Project card reveal variants
+ */
 export const projectVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 40,
+    y: 28,
   },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: {
       type: 'spring',
-      stiffness: 150,
-      damping: 20,
-      delay: 0.2 * i,
-      // duration: 0.5,
+      stiffness: 240,
+      damping: 22,
+      delay: 0.08 * i,
     },
   }),
 };

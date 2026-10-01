@@ -1,125 +1,137 @@
 'use client';
 
-import useWindowWidth from '@/lib/hooks/use-window-width';
 import { ExperienceType } from '@/lib/types';
-import { getBreakpointsWidth, getId } from '@/lib/utils/helper';
-import { Link, ListItem } from '@/components';
+
+import { ListItem } from '@/components';
+
+import { Icon } from '@iconify/react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 type Props = {
   experiences: ExperienceType[];
 };
 
+const formatDate = (d: string | Date) => {
+  if (typeof d === 'string') {
+    if (d.toLowerCase() === 'current' || d.toLowerCase() === 'present') return 'Present';
+    return d.charAt(0).toUpperCase() + d.slice(1);
+  }
+  return String(d);
+};
+
 const TabList = ({ experiences }: Props) => {
   const [activeExperience, setActiveExperience] = useState(0);
-  const windowWidth = useWindowWidth();
-  const sm = getBreakpointsWidth('sm');
-
-  const { role, company, companyUrl, started, upto, tasks } =
-    experiences[activeExperience];
-
-  const sliderStyle =
-    windowWidth <= sm
-      ? { left: `calc(${activeExperience} * 120px)` }
-      : { top: `calc(${activeExperience} * 2.5rem)` };
+  const current = experiences[activeExperience] || experiences[0];
 
   return (
-    <div className="flex flex-col sm:flex-row text-sm md:text-base gap-6 md:gap-10 min-h-[260px]">
-
-      {/* ── Tab rail ──────────────────────────────────── */}
-      <nav
-        aria-label="Experience tabs"
-        className="relative font-mono text-xs sm:text-sm
-          flex sm:flex-col
-          overflow-x-auto sm:overflow-visible
-          sm:min-w-[160px] shrink-0
-          scrollbar-none"
+    <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 min-h-[380px]">
+      {/* ── Left Tab Rail ───────────────────────────────────────── */}
+      <div
+        role="tablist"
+        aria-label="Work experience navigation"
+        className="
+          flex lg:flex-col overflow-x-auto lg:overflow-visible
+          pb-2 lg:pb-0
+          lg:w-64 shrink-0
+          border-b lg:border-b-0 lg:border-l-2
+          border-slate-200 dark:border-slate-800
+          scrollbar-none
+        "
       >
-        {experiences.map(({ company }, i) => (
-          <button
-            key={getId()}
-            role="tab"
-            aria-selected={i === activeExperience}
-            onClick={() => setActiveExperience(i)}
-            className={`
-              relative h-10 min-w-[120px] sm:w-full
-              px-4 sm:px-5 text-left
-              capitalize font-mono text-xs sm:text-sm
-              transition-colors duration-150
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40
-              rounded-sm
-              ${i === activeExperience
-                ? 'text-accent bg-accent/5'
-                : 'text-slate-500 dark:text-slate-400 hover:text-accent hover:bg-accent/5'}
-            `}
+        {experiences.map(({ company }, i) => {
+          const isActive = i === activeExperience;
+          return (
+            <button
+              key={company}
+              id={`tab-${i}`}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`tabpanel-${i}`}
+              onClick={() => setActiveExperience(i)}
+              className={`
+                relative px-5 py-3.5 text-left font-mono text-xs sm:text-sm
+                transition-all duration-200 shrink-0 lg:w-full rounded-r-xl
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
+                ${
+                  isActive
+                    ? 'text-accent font-semibold bg-accent/10 lg:-ml-[2px] lg:border-l-2 lg:border-accent'
+                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100/60 dark:hover:bg-slate-800/40'
+                }
+              `}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate">{company}</span>
+                {isActive && (
+                  <span className="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-accent" />
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── Right Content Panel ─────────────────────────────────── */}
+      <div className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.company}
+            id={`tabpanel-${activeExperience}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${activeExperience}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="glass-card p-6 sm:p-8 rounded-2xl space-y-6"
           >
-            {company}
-          </button>
-        ))}
+            {/* Header: Role, Company & Timeframe */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/[0.06]">
+              <div>
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                  {current.role}{' '}
+                  <a
+                    href={current.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-accent hover:underline underline-offset-4"
+                  >
+                    <span>@ {current.company}</span>
+                    <Icon icon="solar:arrow-right-up-linear" width={16} height={16} />
+                  </a>
+                </h3>
 
-        {/* Track */}
-        <div className="
-          absolute rounded-full bg-slate-200 dark:bg-slate-700/60
-          h-0.5 w-full bottom-0 left-0
-          sm:h-full sm:w-0.5 sm:bottom-auto sm:top-0 sm:left-0
-        " />
+                <div className="flex items-center gap-2 mt-1.5">
+                  <Icon icon="solar:calendar-linear" width={14} height={14} className="text-slate-400" />
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    {formatDate(current.started)} — {formatDate(current.upto)}
+                  </span>
+                </div>
+              </div>
 
-        {/* Active indicator */}
-        <motion.div
-          layout
-          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-          style={sliderStyle}
-          className="
-            absolute rounded-full bg-accent
-            h-0.5 w-[120px] bottom-0 left-0
-            sm:h-10 sm:w-0.5 sm:bottom-auto sm:top-0 sm:left-0
-          "
-        />
-      </nav>
-
-      {/* ── Content panel ─────────────────────────────── */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeExperience}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="flex-1 p-1 space-y-5"
-        >
-          {/* Role & company */}
-          <div className="space-y-1.5">
-            <h3 className="text-base md:text-lg font-semibold leading-snug
-              text-slate-900 dark:text-slate-100">
-              {role}{' '}
-              <Link
-                href={companyUrl}
-                target="_blank"
-                className="text-accent hover:underline underline-offset-4"
-              >
-                @ {company}
-              </Link>
-            </h3>
-
-            {/* Date range */}
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0" />
-              <p className="font-mono text-[11px] tracking-widest uppercase
-                text-slate-500500 dark:text-slate-400">
-                {/* {started} — {upto} */}
-              </p>
+              {/* Status Badge */}
+              <div className="w-fit">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent/10 border border-accent/25 text-accent">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  {current.upto.toString().toLowerCase().includes('current') ? 'Active Role' : 'Completed'}
+                </span>
+              </div>
             </div>
-          </div>
 
-          {/* Task list */}
-          <ul className="space-y-2.5">
-            {tasks.map((task) => (
-              <ListItem key={getId()}>{task}</ListItem>
-            ))}
-          </ul>
-        </motion.div>
-      </AnimatePresence>
+            {/* Accomplishments & Responsibilities */}
+            <div className="space-y-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+                Key Contributions & Responsibilities
+              </h4>
+              <ul className="space-y-3">
+                {current.tasks.map((task, idx) => (
+                  <ListItem key={`${current.company}-task-${idx}`}>{task}</ListItem>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

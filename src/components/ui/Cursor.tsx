@@ -8,43 +8,70 @@ type Props = {
 
 const Cursor = ({ className = '' }: Props) => {
   const cursorRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef({ x: 0, y: 0 });
-  const rafRef = useRef<number>();
+  const posRef = useRef({ x: -100, y: -100 });
+  const targetRef = useRef({ x: -100, y: -100 });
+  const isMovingRef = useRef(false);
 
   useEffect(() => {
+    // Check if user prefers reduced motion or is on touch device
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      return;
+    }
+
+    let rafId: number;
+
     const onMouseMove = (e: MouseEvent) => {
-      posRef.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const loop = () => {
-      const el = cursorRef.current;
-      if (el) {
-        el.style.left = `${posRef.current.x}px`;
-        el.style.top = `${posRef.current.y}px`;
+      targetRef.current = { x: e.clientX, y: e.clientY };
+      if (!isMovingRef.current) {
+        isMovingRef.current = true;
+        rafId = requestAnimationFrame(animate);
       }
-      rafRef.current = requestAnimationFrame(loop);
     };
 
-    document.addEventListener('mousemove', onMouseMove, { passive: true });
-    rafRef.current = requestAnimationFrame(loop);
+    const animate = () => {
+      const el = cursorRef.current;
+      if (!el) return;
+
+      // Smooth lerp
+      const dx = targetRef.current.x - posRef.current.x;
+      const dy = targetRef.current.y - posRef.current.y;
+
+      posRef.current.x += dx * 0.15;
+      posRef.current.y += dy * 0.15;
+
+      el.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0) translate(-50%, -50%)`;
+
+      // Continue animating if still moving
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        isMovingRef.current = false;
+      }
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     return () => {
-      document.removeEventListener('mousemove', onMouseMove);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      window.removeEventListener('mousemove', onMouseMove);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
     <div
       ref={cursorRef}
-      className={`fixed w-[100%] h-[140%] z-30 pointer-events-none 
-      -translate-x-1/2 -translate-y-1/2 bg-torch ${className}`}
+      aria-hidden="true"
+      className={`fixed top-0 left-0 pointer-events-none z-30 transition-opacity duration-300 will-change-transform ${className}`}
       style={{
-        left: '-200px',
-        top: '-200px',
-        transition: 'transform 0.2s ease',
+        transform: 'translate3d(-200px, -200px, 0) translate(-50%, -50%)',
       }}
-    />
+    >
+      <div className="w-[450px] h-[450px] rounded-full bg-accent/[0.07] dark:bg-accent/[0.09] blur-[90px]" />
+    </div>
   );
 };
 

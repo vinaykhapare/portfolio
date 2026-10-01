@@ -1,8 +1,10 @@
 'use client';
 
 import { SoftwareSkillType } from '@/lib/types';
+
 import { ListItem, SkillIcon } from '@/components';
 import { DynamicShowLottie } from '@/components/dynamic/Dynamic';
+
 import { motion, MotionProps } from 'framer-motion';
 
 type Props = {

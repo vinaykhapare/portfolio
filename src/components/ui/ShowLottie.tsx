@@ -1,7 +1,7 @@
 'use client';
 
 import { Player } from '@lottiefiles/react-lottie-player';
-import { useRef, useEffect } from 'react';
+import { useEffect,useRef } from 'react';
 
 type Props = {
   path: any;

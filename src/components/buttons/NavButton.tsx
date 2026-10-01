@@ -11,7 +11,7 @@ const NavButton = ({ onClick, className = '', navbarCollapsed }: Props) => {
     <button
       aria-label={navbarCollapsed ? 'Close navigation menu' : 'Open navigation menu'}
       aria-expanded={navbarCollapsed}
-      aria-controls="mobile-nav"
+      aria-controls="mobile-menu"
       onClick={onClick}
       className={`
         relative flex items-center justify-center

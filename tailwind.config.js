@@ -5,9 +5,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        heading: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-roboto-mono)', 'monospace'],
         signature: ['agustina', 'sans-serif'],
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Roboto Mono', 'monospace'],
       },
       screens: {
         xs: '375px',
@@ -15,7 +16,7 @@ module.exports = {
       colors: {
         bg: 'var(--color-bg)',
         'bg-secondary': 'var(--color-bg-secondary)',
-        accent: 'var(--color-accent)',
+        accent: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
         'accent-light': 'var(--color-accent-light)',
         text: 'var(--color-text)',
         'dark-1': 'var(--color-dark-1)',
@@ -24,6 +25,7 @@ module.exports = {
       },
       transitionTimingFunction: {
         'in-scroll': 'cubic-bezier(0.645, 0.045, 0.355, 1)',
+        subtle: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       gridTemplateColumns: {
         'auto-300': 'repeat(auto-fill, minmax(300px, 1fr))',

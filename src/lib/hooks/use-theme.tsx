@@ -35,7 +35,11 @@ const getInitialTheme = (): boolean => {
 
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored !== null) {
-    try { return JSON.parse(stored); } catch {}
+    try {
+      return JSON.parse(stored);
+    } catch (_error) {
+      // Fallback to prefers-color-scheme if stored value is invalid JSON
+    }
   }
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches;

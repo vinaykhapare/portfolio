@@ -7,7 +7,7 @@ type Props = {
 
 const Layout = ({ children, className = '' }: Props) => {
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-slate-950 transition-colors duration-300">
+    <div className="relative min-h-screen flex flex-col bg-bg text-text transition-colors duration-300">
 
       {/* Subtle full-page grain texture overlay */}
       <div
@@ -37,8 +37,8 @@ const Layout = ({ children, className = '' }: Props) => {
         className={`
           relative z-10 flex-1
           mx-auto w-full
-          px-6 sm:px-10 md:px-16 lg:px-20 xl:px-0
-          max-w-screen-lg
+          px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20
+          max-w-6xl
           ${className}
         `}
       >
@@ -48,12 +48,12 @@ const Layout = ({ children, className = '' }: Props) => {
       {/* Footer */}
       <Footer />
 
-      {/* Fixed side decorations — hidden on small screens */}
-      <aside aria-label="Social links" className="hidden lg:block">
+      {/* Fixed side decorations — strictly on ultra-wide viewports (2xl) so they never collide with content */}
+      <aside aria-label="Social links" className="hidden 2xl:block">
         <Social />
       </aside>
 
-      <aside aria-label="Email link" className="hidden lg:block">
+      <aside aria-label="Email link" className="hidden 2xl:block">
         <Email />
       </aside>
     </div>

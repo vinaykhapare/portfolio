@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import Loader from '@/components/ui/Loader';
 import {
   About,
   Contact,
@@ -11,7 +11,7 @@ import {
   Skills,
 } from '@/containers';
 
-import Loader from '@/components/ui/Loader';
+import { useState } from 'react';
 
 const Home = () => {
   const [loading, setLoading] = useState(true);

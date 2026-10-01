@@ -9,7 +9,7 @@ const ListItem = ({ children, className = '' }: Props) => {
       className={`
         group flex items-start gap-3
         text-sm md:text-base leading-relaxed
-        text-slate-600 dark:text-slate-400
+        text-slate-600 dark:text-slate-300
         ${className}
       `}
     >

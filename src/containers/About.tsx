@@ -2,292 +2,179 @@
 
 import { aboutSection } from '@/lib/content/about';
 import { author } from '@/lib/content/portfolio';
-import { getId } from '@/lib/utils/helper';
-import { AuthorImage, Link, ListItem, Wrapper } from '@/components';
-import { getSectionAnimation } from '@/styles/animations';
+
+import { AuthorImage, Wrapper } from '@/components';
+
+import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 
-/* ─── Google Fonts import (add to your global CSS or layout.tsx head instead) ──
-   @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
-   ──────────────────────────────────────────────────────────────────────────── */
-
-/* ─── Variants ──────────────────────────────────────────────────────────────── */
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } },
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 22, filter: 'blur(4px)' },
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: {
+      duration: 0.55,
+      ease: [0.16, 1, 0.3, 1],
+    },
   },
 };
 
-const slideIn = {
-  hidden: { opacity: 0, x: 36 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.18 },
+const quickFacts = [
+  {
+    icon: 'solar:diploma-verified-bold-duotone',
+    title: 'Education',
+    desc: 'B.Tech in Computer Engineering',
+    sub: 'DKTE Society’s TEI',
   },
-};
+  {
+    icon: 'solar:code-circle-bold-duotone',
+    title: 'Core Focus',
+    desc: 'Full-Stack & Systems Architecture',
+    sub: 'React, Next.js, Node, .NET',
+  },
+  {
+    icon: 'solar:map-point-wave-bold-duotone',
+    title: 'Location',
+    desc: 'Maharashtra, India',
+    sub: 'Available for Remote Roles',
+  },
+];
 
-/* ─── Skill pill ────────────────────────────────────────────────────────────── */
-function SkillPill({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.li
-      variants={fadeUp}
-      className="
-        flex items-center gap-2
-        font-['DM_Mono',monospace] text-[11.5px] tracking-wide
-        text-slate-500 dark:text-slate-400
-      "
-    >
-      <span
-        className="
-          w-1 h-1 rounded-full flex-shrink-0
-          bg-gradient-to-br from-violet-400 to-cyan-400
-        "
-      />
-      {children}
-    </motion.li>
-  );
-}
-
-/* ─── Component ─────────────────────────────────────────────────────────────── */
 const About = () => {
   const { title, img, list } = aboutSection;
 
   return (
-    <Wrapper id="about" {...getSectionAnimation}>
-      {/* ── Section label ── */}
-      <motion.div
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="flex items-center gap-4 mb-5"
-      >
-        <span
-          className="
-            font-['DM_Mono',monospace] text-[10px] tracking-[0.22em] uppercase
-            text-violet-400/80 dark:text-violet-400/70
-          "
-        >
-          02 — About
-        </span>
-        <span className="flex-1 h-px bg-gradient-to-r from-violet-300/40 via-slate-200/60 to-transparent dark:from-violet-500/20 dark:via-slate-700/40" />
-      </motion.div>
+    <Wrapper id="about" className="relative py-24 sm:py-32">
+      {/* Section Header */}
+      <div className="flex items-center gap-4 mb-4">
+        <span className="section-label">02 / About</span>
+        <span className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+      </div>
 
-      {/* ── Heading ── */}
-      <motion.h2
+      <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="
-          font-['Instrument_Serif',serif] italic
-          text-[clamp(2.4rem,5.5vw,3.8rem)] leading-[1.1]
-          tracking-[-0.02em]
-          text-slate-900 dark:text-slate-50
-          mb-16
-        "
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className="mb-14"
       >
-        {title}
-      </motion.h2>
+        <h2 className="heading-secondary !mb-2">{title}</h2>
+        <p className="font-mono text-xs tracking-wider uppercase text-slate-500 dark:text-slate-400">
+          Background, Engineering Philosophy & Interests
+        </p>
+      </motion.div>
 
-      <main className="flex flex-col items-center gap-16 lg:items-start lg:flex-row lg:gap-24">
-        {/* ── Text block ── */}
+      <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-20">
+        {/* Left Column: Bio & Highlights */}
         <motion.div
-          variants={container}
+          variants={containerVariants}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
-          className="flex flex-col gap-6 lg:w-3/5"
+          className="flex-1 flex flex-col gap-6"
         >
-          {/* Bio paragraphs */}
-          <motion.p
-            variants={fadeUp}
-            className="
-              font-['DM_Sans',sans-serif] font-light
-              text-[clamp(1rem,1.65vw,1.08rem)] leading-[1.95]
-              text-slate-600 dark:text-slate-400
-            "
-          >
-            Hi, I'm{' '}
-            <span
-              className="
-                font-['Instrument_Serif',serif] italic not-italic
-                font-normal text-[1.15em]
-                text-slate-900 dark:text-slate-100
-              "
-            >
-              Vinay Khapare
-            </span>
-            , a final-year B.Tech student at{' '}
-            <Link
-              href="https://www.dkte.ac.in/"
-              target="_blank"
-              className="
-                relative inline-block font-medium text-violet-500 dark:text-violet-400
-                after:absolute after:left-0 after:-bottom-[1px]
-                after:h-[1.5px] after:w-0 after:rounded-full
-                after:bg-gradient-to-r after:from-violet-400 after:to-cyan-400
-                after:transition-[width] after:duration-300
-                hover:after:w-full
-              "
-            >
-              DKTE College of Engineering
-            </Link>
-            .
-          </motion.p>
+          <motion.div variants={itemVariants} className="space-y-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p>
+              Hello! I'm{' '}
+              <span className="font-semibold text-slate-900 dark:text-slate-100">
+                Vinay Khapare
+              </span>
+              , a software developer and final-year engineering student passionate about designing and building
+              high-performance web applications and resilient backend services.
+            </p>
 
-          <motion.p
-            variants={fadeUp}
-            className="
-              font-['DM_Sans',sans-serif] font-light
-              text-[clamp(1rem,1.65vw,1.08rem)] leading-[1.95]
-              text-slate-600 dark:text-slate-400
-            "
-          >
-            I'm an{' '}
-            <em className="font-['Instrument_Serif',serif] not-italic text-[1.08em] text-slate-700 dark:text-slate-300">
-              artist at heart
-            </em>{' '}
-            and a full-stack web developer by obsession — always chasing the
-            next stack worth learning.
-          </motion.p>
+            <p>
+              My journey began with deep curiosity about how large-scale web systems work behind the scenes.
+              Today, I specialize in combining rigorous engineering with modern design principles — creating interfaces that
+              feel effortlessly fast, accessible, and intuitive.
+            </p>
 
-          <motion.p
-            variants={fadeUp}
-            className="
-              font-['DM_Sans',sans-serif] font-light
-              text-[clamp(1rem,1.65vw,1.08rem)] leading-[1.95]
-              text-slate-600 dark:text-slate-400
-            "
-          >
-            My current focus is deepening my craft while building products that
-            sit at the intersection of design and engineering.
-          </motion.p>
-
-          {/* Divider */}
-          <motion.div
-            variants={fadeUp}
-            className="h-px w-16 bg-gradient-to-r from-violet-400/50 to-transparent rounded-full mt-1"
-          />
-
-          {/* Skills list */}
-          {list && (
-            <motion.div variants={fadeUp} className="mt-1">
-              <p
-                className="
-                  font-['DM_Mono',monospace] text-[10px] tracking-[0.22em] uppercase
-                  text-slate-400 dark:text-slate-500 mb-5
-                "
+            <p>
+              I recently interned at{' '}
+              <a
+                href="https://www.maximusinfoware.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent hover:underline underline-offset-4"
               >
+                Maximus Infoware
+              </a>{' '}
+              working in the FinTech banking reconciliation domain, and served as President of the{' '}
+              <span className="font-medium text-slate-900 dark:text-slate-100">
+                CodeChef Campus Chapter
+              </span>
+              , mentoring students in algorithms and full-stack development.
+            </p>
+          </motion.div>
+
+          {/* Quick Facts Grid */}
+          <motion.div
+            variants={itemVariants}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"
+          >
+            {quickFacts.map(({ icon, title: factTitle, desc, sub }) => (
+              <div
+                key={factTitle}
+                className="p-4 rounded-xl glass-card transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5"
+              >
+                <Icon icon={icon} width={26} height={26} className="text-accent mb-2.5" />
+                <h3 className="font-heading font-semibold text-sm text-slate-900 dark:text-slate-100">
+                  {factTitle}
+                </h3>
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                  {desc}
+                </p>
+                <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-1">
+                  {sub}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Technologies Checklist */}
+          {list && (
+            <motion.div variants={itemVariants} className="pt-4 space-y-3">
+              <p className="font-mono text-xs tracking-wider uppercase text-slate-500 dark:text-slate-400 font-semibold">
                 {list.title}
               </p>
-              <motion.ul
-                variants={container}
-                className="grid grid-cols-2 gap-x-8 gap-y-3 w-full sm:w-4/5"
-              >
-                {list.items.map((skill) => (
-                  <SkillPill key={getId()}>{skill}</SkillPill>
+              <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {list.items.map((tech) => (
+                  <li
+                    key={tech}
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] text-xs font-mono text-slate-700 dark:text-slate-300"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                    <span className="truncate">{tech}</span>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
             </motion.div>
           )}
         </motion.div>
 
-        {/* ── Author image ── */}
+        {/* Right Column: Author Image */}
         <motion.div
-          variants={slideIn}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-          className="relative flex-shrink-0 group"
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:w-80 shrink-0"
         >
-          {/* Decorative grid dot pattern */}
-          <svg
-            aria-hidden
-            className="absolute -top-4 -left-4 w-20 h-20 opacity-20 dark:opacity-10 pointer-events-none"
-            viewBox="0 0 80 80"
-          >
-            {Array.from({ length: 5 }).map((_, row) =>
-              Array.from({ length: 5 }).map((_, col) => (
-                <circle
-                  key={`${row}-${col}`}
-                  cx={col * 16 + 8}
-                  cy={row * 16 + 8}
-                  r="1.5"
-                  className="fill-violet-400 dark:fill-violet-500"
-                />
-              ))
-            )}
-          </svg>
-
-          {/* Offset accent frame — slides in on hover */}
-          <div
-            aria-hidden
-            className="
-              absolute inset-0 rounded-2xl
-              bg-gradient-to-br from-violet-400/20 to-cyan-400/10
-              translate-x-[18px] translate-y-[18px]
-              group-hover:translate-x-[10px] group-hover:translate-y-[10px]
-              transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
-            "
-          />
-
-          {/* Thin border frame */}
-          <div
-            aria-hidden
-            className="
-              absolute inset-0 rounded-2xl
-              border border-violet-300/40 dark:border-violet-500/25
-              translate-x-[10px] translate-y-[10px]
-              group-hover:translate-x-[5px] group-hover:translate-y-[5px]
-              transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]
-            "
-          />
-
-          {/* Image container */}
-          <div
-            className="
-              relative z-10 rounded-2xl overflow-hidden
-              ring-1 ring-slate-200/70 dark:ring-slate-700/40
-              shadow-2xl shadow-violet-200/30 dark:shadow-violet-900/30
-            "
-          >
-            {/* Gradient overlay on hover */}
-            <div
-              className="
-                absolute inset-0 z-10
-                bg-gradient-to-t from-violet-950/30 via-transparent to-transparent
-                opacity-0 group-hover:opacity-100
-                transition-opacity duration-500
-              "
-            />
-            <AuthorImage src={img} alt={author.name} />
-          </div>
-
-          {/* Corner accent pill */}
-          <div
-            aria-hidden
-            className="
-              absolute -bottom-2 -right-2 z-20
-              w-4 h-4 rounded-full bg-accent
-              ring-4 ring-white dark:ring-slate-950
-              opacity-0 scale-50
-              group-hover:opacity-100 group-hover:scale-100
-              transition-all duration-300 ease-out
-            "
-          />
+          <AuthorImage src={img} alt={author.name} />
         </motion.div>
-      </main>
+      </div>
     </Wrapper>
   );
 };

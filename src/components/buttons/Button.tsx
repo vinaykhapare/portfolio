@@ -1,10 +1,8 @@
 'use client';
 
-import { removeKeys } from '@/lib/utils/helper';
 import { motion, MotionProps } from 'framer-motion';
 import Link from 'next/link';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
+import React from 'react';
 
 interface DefaultProps {
   children: React.ReactNode;
@@ -26,18 +24,6 @@ interface ActionButtonProps extends DefaultProps {
 
 type Props = LinkButtonProps | ActionButtonProps;
 
-// Keys to strip before spreading onto motion elements
-const BUTTON_PROP_KEYS: Array<keyof Props | keyof LinkButtonProps> = [
-  'center',
-  'children',
-  'className',
-  'size',
-  'type',
-  'href',
-];
-
-// ─── Style builder ────────────────────────────────────────────────────────────
-
 const buildClasses = (
   size: 'sm' | 'lg',
   center: boolean,
@@ -45,26 +31,25 @@ const buildClasses = (
 ) => {
   const base = `
     inline-flex items-center justify-center gap-2
-    font-mono capitalize rounded-lg
-    border-accent text-accent
-    hover:bg-accent-light focus-visible:bg-accent-light
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40
+    font-mono capitalize rounded-xl
+    border border-accent/40 text-accent font-medium
+    bg-accent/5 hover:bg-accent hover:text-white
+    hover:border-accent hover:shadow-md hover:shadow-accent/20
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
     active:scale-[0.97]
-    transition-all duration-150 cursor-pointer
+    transition-all duration-200 cursor-pointer
     w-fit
   `;
 
   const sizing =
     size === 'lg'
-      ? 'px-6 py-3.5 text-sm border-2'
-      : 'px-4 py-2 text-sm border-[1.5px]';
+      ? 'px-6 py-3 text-sm'
+      : 'px-4 py-2 text-xs sm:text-sm';
 
   const alignment = center ? 'mx-auto block' : '';
 
   return `${base} ${sizing} ${alignment} ${className}`.trim();
 };
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 const Button = (props: Props & MotionProps) => {
   const {
@@ -78,20 +63,18 @@ const Button = (props: Props & MotionProps) => {
   const classes = buildClasses(size, center, className);
 
   if (props.type === 'link') {
-    const { sameTab, ...motionProps } = props;
-    removeKeys<Props & LinkButtonProps>(motionProps, BUTTON_PROP_KEYS);
-
+    const { href, sameTab } = props;
     return (
-      <motion.span {...motionProps}>
+      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
         <Link
-          href={props.href}
+          href={href}
           target={sameTab ? '_self' : '_blank'}
           rel="noopener noreferrer"
           className={classes}
         >
           {children}
         </Link>
-      </motion.span>
+      </motion.div>
     );
   }
 
@@ -100,7 +83,8 @@ const Button = (props: Props & MotionProps) => {
       <motion.button
         type="button"
         onClick={(props as ActionButtonProps).onClick}
-        whileTap={{ scale: 0.97 }}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         className={classes}
       >
         {children}

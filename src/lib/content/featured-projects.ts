@@ -1,84 +1,84 @@
 import { FeaturedProjectsSectionType } from '@/lib/types/sections';
-import { getId } from '@/lib/utils/helper';
-import EventManagement from '../../images/eventify.png'
-import markView from '../../images/Mark-view.png'
-import charityChain from '../../images/tech-integrated-charity.png'
+
+import EventManagement from '../../images/eventify.png';
+import markView from '../../images/Mark-view.png';
+import notesApp from '../../images/notes.jpg';
+import charityChain from '../../images/tech-integrated-charity.png';
 
 const featuredProjectsSection: FeaturedProjectsSectionType = {
-  title: "projects i've worked on",
+  title: "Featured Projects",
   projects: [
-{
-  id: getId(),
-  name: 'Eventify',
-  description:
-    'A MERN-based platform for creating, managing, and registering for college events.',
-  tasks:
-    'Developed Eventify, a full-stack event management platform where students can create, manage, and register for events. Implemented secure JWT authentication, role-based access control for organizers and participants, and built RESTful APIs for efficient event and user management.',
-  url: 'https://eventify-eight-swart.vercel.app/',
-  repo: 'https://github.com/vinaykhapare/eventify',
-  img: EventManagement.src,
-  tags: [
-    'MongoDB',
-    'Express.js',
-    'React',
-    'Node.js',
-    'JWT Authentication',
-    'REST APIs',
-  ],
-},
-
     {
-      id: getId(),
-      name: 'Tech Integrated Charity Chain',
+      id: 'eventify',
+      name: 'Eventify',
       description:
-        'A platform that connects NGOs and users to streamline donations and social support.',
+        'A comprehensive full-stack platform for creating, discovering, and registering for events with role-based access control.',
       tasks:
-        'Developed a web platform that bridges NGOs with individuals willing to contribute through donations or support services. Implemented authentication, NGO onboarding, and transparent interaction between organizations and donors to simplify charitable contributions.',
-      url: 'https://charity-chain.vercel.app', // replace later
-      repo: 'https://github.com/vinaykhapare/charity-chain', // replace later
-      img: charityChain.src,
+        'Developed Eventify with secure JWT authentication, role-based workflows for organizers and attendees, responsive UI components, and high-performance REST APIs.',
+      url: 'https://eventify-eight-swart.vercel.app/',
+      repo: 'https://github.com/vinaykhapare/eventify',
+      img: EventManagement.src,
       tags: [
         'React',
         'Node.js',
         'Express.js',
         'MongoDB',
+        'JWT Auth',
         'REST APIs',
+        'TailwindCSS',
       ],
     },
-
     {
-      id: getId(),
-      name: 'Personal Note Taking App',
-      description:
-        'A web application that allows users to create, organize, and manage personal notes efficiently.',
-      tasks:
-        'Developed a responsive note-taking platform enabling users to create, edit, delete, and organize notes. Focused on a clean interface and smooth user experience for productivity and quick information management.',
-      url: 'https://notes-app.vercel.app', // replace later
-      repo: 'https://github.com/vinaykhapare/notes-app', // replace later
-      img: '/images/projects/notes.webp',
-      tags: [
-        'React',
-        'JavaScript',
-        'REST APIs',
-      ],
-    },
-
-    {
-      id: getId(),
+      id: 'markview',
       name: 'MarkView',
       description:
-        'MarkView is a real-time Markdown editor and preview tool that enables users to write Markdown and instantly see the formatted output.',
+        'A high-performance real-time Markdown editor with instant live preview, syntax highlighting, and responsive document rendering.',
       tasks:
-        'Developed a responsive Markdown preview application using Next.js, React, and TypeScript. Implemented a split-screen editor and live preview system that dynamically converts Markdown into styled HTML, improving writing efficiency and readability. Designed a clean UI using TailwindCSS for a smooth and modern user experience.',
-      url: 'https://markview.vercel.app', // replace later
-      repo: 'https://github.com/vinaykhapare/markview', // replace later
+        'Built a split-screen workspace with Next.js, TypeScript, and TailwindCSS. Implemented live AST parsing for Markdown-to-HTML conversion with zero-latency synchronization.',
+      url: 'https://markview.vercel.app',
+      repo: 'https://github.com/vinaykhapare/mark-view',
       img: markView.src,
       tags: [
         'Next.js',
-        'React',
         'TypeScript',
+        'React',
         'TailwindCSS',
         'Markdown',
+      ],
+    },
+    {
+      id: "meal-connect",
+      name: "Meal Connect",
+      description:
+        "A transparent digital giving platform connecting verified NGOs with donors to streamline philanthropy and aid verification.",
+      tasks:
+        "Engineered NGO onboarding workflows, transparent donation tracking, and secure interaction portals for donors and non-profit organizations.",
+      url: "https://meal-connect.vercel.app",
+      repo: "https://github.com/vinaykhapare/meal-connect",
+      img: charityChain.src,
+      tags: [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+      ],
+    },
+    {
+      id: 'notes-app',
+      name: 'Personal Note Taking App',
+      description:
+        'A sleek, minimalist productivity web app for organizing thoughts, categorized notes, and quick ideas with intuitive tag navigation.',
+      tasks:
+        'Designed a distraction-free user interface inspired by Linear and Notion, complete with instant search, category filtering, and rich note management.',
+      url: 'https://notes-app.vercel.app',
+      repo: 'https://github.com/vinaykhapare/notes-app',
+      img: notesApp.src,
+      tags: [
+        'React',
+        'JavaScript',
+        'TailwindCSS',
+        'REST APIs',
       ],
     },
   ],

@@ -4,52 +4,56 @@ import { navbarSection } from '@/lib/content/navbar';
 import { author } from '@/lib/content/portfolio';
 import useWindowWidth from '@/lib/hooks/use-window-width';
 import { getBreakpointsWidth } from '@/lib/utils/helper';
+
 import { Button, DarkModeButton, Link as CLink, NavButton } from '@/components';
-import { fadeIn, slideIn } from '@/styles/animations';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import Link from 'next/link';
-import { useEffect, useState, useCallback, useRef } from 'react';
 
-// ─── Scroll-hide logic ────────────────────────────────────────────────────────
+import { Icon } from '@iconify/react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-const useScrollHide = (enabled: boolean, id = 'navbar', offset = 80) => {
-  useEffect(() => {
-    if (!enabled) {
-      const nav = document.getElementById(id);
-      if (nav) nav.style.top = '0';
-      return;
-    }
-    let prev = window.scrollY;
-    const handler = () => {
-      const nav = document.getElementById(id);
-      if (!nav) return;
-      const cur = window.scrollY;
-      nav.style.top = cur > prev && cur > offset ? `-${offset}px` : '0';
-      prev = cur;
-    };
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, [enabled, id, offset]);
+/* ─────────────────────────────────────────────────────────────────────────────
+   Types & Utilities
+   ───────────────────────────────────────────────────────────────────────────── */
+
+const isResumeLink = (name: string, url?: string) => {
+  const target = (url || name).toLowerCase();
+  return target.includes('resume') || target.includes('cv');
 };
 
-// ─── Magnetic hover effect for logo ──────────────────────────────────────────
+import VKMonogram from '@/components/ui/VKMonogram';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sub-Component 1: Magnetic Interactive Luxury Brand Logo
+   ───────────────────────────────────────────────────────────────────────────── */
 
 const MagneticLogo = ({ name }: { name: string }) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 20 });
-  const springY = useSpring(y, { stiffness: 200, damping: 20 });
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
+  const springConfig = { stiffness: 260, damping: 20, mass: 0.25 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * 0.25);
-    y.set((e.clientY - cy) * 0.25);
+    x.set((e.clientX - cx) * 0.28);
+    y.set((e.clientY - cy) * 0.28);
   };
-  const handleMouseLeave = () => { x.set(0); y.set(0); };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.a
@@ -59,252 +63,303 @@ const MagneticLogo = ({ name }: { name: string }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
-      className="relative group inline-flex items-center gap-2 select-none"
+      className="group relative inline-flex items-center gap-3 select-none outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
     >
-      {/* Monogram badge */}
-      <span className="
+      {/* ── Luxury Frosted Squircle Monogram Container ───────────────── */}
+      <div className="
         relative flex items-center justify-center
-        w-8 h-8 rounded-lg overflow-hidden
-        bg-gradient-to-br from-accent/90 to-accent
-        shadow-[0_2px_8px_rgba(0,0,0,0.18)]
-        text-white font-bold text-sm tracking-tight
-        transition-transform duration-300 group-hover:scale-110
+        w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden
+        bg-white/90 dark:bg-[#070b14]/90
+        backdrop-blur-2xl backdrop-saturate-150
+        border border-slate-200/90 dark:border-white/[0.12]
+        shadow-sm dark:shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_16px_rgba(56,189,248,0.12)]
+        transition-all duration-300
+        group-hover:scale-105 group-hover:border-accent/50 dark:group-hover:border-accent/40
+        group-hover:shadow-md dark:group-hover:shadow-[0_8px_30px_rgba(56,189,248,0.22)]
       ">
-        {name.charAt(0).toUpperCase()}
-        <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </span>
+        {/* Subtle Ambient Back-Glow on Hover */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-accent/15 via-sky-400/5 to-purple-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-      {/* Full name */}
-      <span className="
-        font-signature text-xl text-slate-800 dark:text-white
-        capitalize tracking-tight
-        transition-colors duration-200 group-hover:text-accent
-      ">
+        {/* Top Edge Specular Highlight */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 dark:via-white/20 to-transparent" />
+
+        {/* The Geometric Vector Monogram */}
+        <VKMonogram size={24} className="relative z-10 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_2px_8px_rgba(56,189,248,0.35)]" />
+      </div>
+
+      {/* ── Signature Name Branding (No Green Dot, No Status Badges) ──── */}
+      <span className="font-signature text-2xl tracking-tight text-slate-900 dark:text-white group-hover:text-accent dark:group-hover:text-accent transition-colors duration-200 select-none">
         {name}
       </span>
     </motion.a>
   );
 };
 
-// ─── NavItem with animated underline indicator ────────────────────────────────
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sub-Component 2: Floating Nav Item with Liquid Active Pill & Glow
+   ───────────────────────────────────────────────────────────────────────────── */
 
-type NavItemProps = {
-  href?: string;
-  children: React.ReactNode;
-  index: number;
-  delay: number;
-  onClick?: () => void;
-  mobile?: boolean;
+type DesktopNavItemProps = {
+  name: string;
+  url: string;
+  isActive: boolean;
+  isHovered: boolean;
+  onHover: () => void;
+  onLeave: () => void;
 };
 
-const NavItem = ({ href, children, onClick, index, delay, mobile }: NavItemProps) => {
-  const [hovered, setHovered] = useState(false);
-
-  if (mobile) {
-    return (
-      <motion.li
-        variants={slideIn({ delay: delay + index * 0.06, direction: 'down' })}
-        initial="hidden"
-        animate="show"
-        className="list-none"
-      >
-        <CLink
-          href={href || `/#${children}`}
-          onClick={onClick}
-          className="
-            group flex items-center gap-3 px-4 py-3 rounded-xl
-            text-slate-700 dark:text-slate-200 font-medium text-[15px]
-            hover:bg-accent/8 dark:hover:bg-accent/12
-            hover:text-accent dark:hover:text-accent
-            transition-all duration-200 relative overflow-hidden
-          "
-        >
-          {/* left accent bar */}
-          <span className="
-            absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-accent
-            scale-y-0 group-hover:scale-y-100 origin-center
-            transition-transform duration-250
-          " />
-          <span className="relative z-10">{children}</span>
-        </CLink>
-      </motion.li>
-    );
-  }
-
+const DesktopNavItem: React.FC<DesktopNavItemProps> = ({
+  name,
+  url,
+  isActive,
+  isHovered,
+  onHover,
+  onLeave,
+}) => {
   return (
-    <motion.li
-      variants={slideIn({ delay: delay + index / 10, direction: 'down' })}
-      initial="hidden"
-      animate="show"
-      className="list-none"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <li
+      className="relative list-none"
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
     >
       <CLink
-        href={href || `/#${children}`}
-        onClick={onClick}
-        className="
-          relative block px-3 py-1.5
-          text-[13.5px] font-medium tracking-wide
-          text-slate-600 dark:text-slate-300
-          hover:text-slate-900 dark:hover:text-white
-          transition-colors duration-200
-        "
+        href={url || `/#${name.toLowerCase()}`}
+        className={`
+          relative z-10 block px-4 py-1.5 rounded-full
+          font-mono text-xs font-semibold tracking-wider uppercase
+          transition-colors duration-200 select-none
+          outline-none focus-visible:ring-2 focus-visible:ring-accent
+          ${
+            isActive
+              ? 'text-slate-950 dark:text-white font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+          }
+        `}
       >
-        {children}
-        {/* Animated underline */}
-        <motion.span
-          className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-accent origin-left"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: hovered ? 1 : 0 }}
-          transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-        />
+        {name}
       </CLink>
-    </motion.li>
+
+      {/* Persistent Active Pill */}
+      {isActive && (
+        <motion.div
+          layoutId="navbar-active-pill"
+          className="absolute inset-0 z-0 rounded-full bg-slate-200/80 dark:bg-white/[0.12] shadow-sm backdrop-blur-md border border-slate-300/60 dark:border-white/[0.14]"
+          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+        />
+      )}
+
+      {/* Dynamic Hover Glow (Subtle backlighting when browsing other items) */}
+      <AnimatePresence>
+        {isHovered && !isActive && (
+          <motion.div
+            layoutId="navbar-hover-glow"
+            className="absolute inset-0 z-0 rounded-full bg-slate-200/50 dark:bg-white/[0.06] backdrop-blur-sm"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+          />
+        )}
+      </AnimatePresence>
+    </li>
   );
 };
 
-// ─── Progress bar ─────────────────────────────────────────────────────────────
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sub-Component 3: Premium Holographic CTA Button
+   ───────────────────────────────────────────────────────────────────────────── */
 
-const ScrollProgress = () => {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const handler = () => {
-      const el = document.documentElement;
-      const scrolled = el.scrollTop;
-      const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? (scrolled / total) * 100 : 0);
-    };
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, []);
+const HolographicCTA: React.FC<{ title: string; url: string }> = ({
+  title,
+  url,
+}) => {
+  return (
+    <motion.a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+      className="group relative inline-flex items-center gap-2 p-[1px] rounded-full overflow-hidden shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/25 transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      aria-label="View and download curriculum vitae"
+    >
+      {/* Animated Conic Border Gradient */}
+      <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#38bdf8_0%,#818cf8_50%,#38bdf8_100%)] opacity-80 group-hover:opacity-100 transition-opacity" />
+
+      {/* Inner Core Glass Button */}
+      <span className="relative z-10 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-900/90 dark:bg-[#070b14]/90 text-white font-mono text-xs font-semibold uppercase tracking-wider backdrop-blur-md transition-colors group-hover:bg-slate-900/80 dark:group-hover:bg-[#070b14]/80">
+        <span>{title}</span>
+        <Icon
+          icon="solar:arrow-right-up-linear"
+          width={13}
+          height={13}
+          className="text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
+      </span>
+    </motion.a>
+  );
+};
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Sub-Component 4: Pinned High-Precision Scroll Progress Bar
+   ───────────────────────────────────────────────────────────────────────────── */
+
+const IslandProgressBar: React.FC = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   return (
-    <div className="absolute bottom-0 inset-x-0 h-[2px] bg-slate-200/50 dark:bg-slate-700/40 overflow-hidden">
+    <div className="absolute -bottom-[1px] inset-x-8 h-[2px] overflow-hidden pointer-events-none rounded-full">
       <motion.div
-        className="h-full bg-gradient-to-r from-accent/80 via-accent to-accent/60 origin-left"
-        style={{ scaleX: progress / 100 }}
-        transition={{ ease: 'linear', duration: 0.05 }}
+        className="h-full bg-gradient-to-r from-sky-400 via-accent to-emerald-400 origin-left shadow-[0_0_8px_rgba(56,189,248,0.8)]"
+        style={{ scaleX }}
       />
     </div>
   );
 };
 
-// ─── Navbar ───────────────────────────────────────────────────────────────────
+/* ─────────────────────────────────────────────────────────────────────────────
+   Main Navbar Component
+   ───────────────────────────────────────────────────────────────────────────── */
 
 const Navbar = () => {
   const { cta, navLinks } = navbarSection;
   const [navbarCollapsed, setNavbarCollapsed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('hero');
 
   const windowWidth = useWindowWidth();
   const md = getBreakpointsWidth('md');
   const isMobile = windowWidth <= md;
-  const ANIMATION_DELAY = isMobile ? 0 : 0.8;
 
   const close = useCallback(() => setNavbarCollapsed(false), []);
   const toggle = useCallback(() => setNavbarCollapsed((p) => !p), []);
 
-  useScrollHide(!navbarCollapsed);
+  const { scrollY } = useScroll();
 
+  // Dynamic Scroll Sensitivity
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, []);
+    return scrollY.on('change', (latest) => {
+      setScrolled(latest > 20);
+    });
+  }, [scrollY]);
 
+  // Prevent Background Scrolling on Mobile Menu Open
   useEffect(() => {
     document.body.style.overflow = navbarCollapsed && isMobile ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [navbarCollapsed, isMobile]);
+
+  // Real-Time Active Section Observer
+  useEffect(() => {
+    const sectionIds = ['hero', ...navLinks.map((l) => l.name.toLowerCase())];
+
+    const handleScrollObserver = () => {
+      const scrollPosition = window.scrollY + 220;
+
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const element = document.getElementById(id);
+        if (element) {
+          const top = element.offsetTop;
+          if (scrollPosition >= top) {
+            setActiveSection(id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollObserver, { passive: true });
+    handleScrollObserver();
+    return () => window.removeEventListener('scroll', handleScrollObserver);
+  }, [navLinks]);
+
+  // Clean, non-resume nav links for the primary pill dock
+  const desktopLinks = useMemo(
+    () => navLinks.filter((link) => !isResumeLink(link.name, link.url)),
+    [navLinks]
+  );
 
   return (
     <>
-      <motion.header
+      <header
         id="navbar"
-        variants={fadeIn(0.5)}
-        initial="hidden"
-        animate="show"
-        className={`
-          fixed inset-x-0 top-0 z-50
-          transition-[background-color,box-shadow,border-color,transform] duration-350 ease-[cubic-bezier(0.4,0,0.2,1)]
-          ${scrolled
-            ? 'bg-white/75 dark:bg-slate-950/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-slate-200/70 dark:border-white/[0.06] shadow-[0_1px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_1px_20px_rgba(0,0,0,0.4)]'
-            : 'bg-transparent'}
-        `}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          scrolled ? 'py-3 sm:py-3.5' : 'py-5 sm:py-6'
+        }`}
       >
-        <div className="
-          flex items-center justify-between
-          max-w-6xl mx-auto px-5 sm:px-8 py-[14px]
-        ">
-          {/* ── Logo ── */}
-          <motion.div
-            variants={slideIn({ delay: 0.3, direction: 'down' })}
-            initial="hidden"
-            animate="show"
-          >
-            <MagneticLogo name={author.name} />
-          </motion.div>
+        {/* Floating Island Container */}
+        <motion.div
+          layout
+          className={`
+            relative mx-auto flex items-center justify-between
+            transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
+            ${
+              scrolled
+                ? 'max-w-5xl rounded-full sm:rounded-2xl px-5 sm:px-6 py-2.5 bg-white/85 dark:bg-[#070b14]/85 backdrop-blur-3xl backdrop-saturate-150 border border-slate-200/90 dark:border-white/[0.12] shadow-[0_12px_40px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.5),0_0_1px_1px_rgba(255,255,255,0.08)]'
+                : 'max-w-6xl px-4 sm:px-8 py-1 bg-transparent border-transparent'
+            }
+          `}
+        >
+          {/* Top Hardware Specular Highlight Line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-accent/40 dark:via-sky-400/30 to-transparent"
+          />
 
-          {/* ── Desktop nav ── */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center">
-            {/* Pill background container */}
-            <div className="
-              flex items-center gap-0.5
-              bg-slate-100/60 dark:bg-slate-800/50
-              border border-slate-200/70 dark:border-slate-700/50
-              rounded-full px-2 py-1.5
-              backdrop-blur-sm
-            ">
+          {/* ── 1. Interactive Logo ── */}
+          <MagneticLogo name={author.name} />
+
+          {/* ── 2. Desktop Floating Navigation Dock ── */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden md:flex items-center gap-1.5"
+          >
+            {/* Pill Dock Island */}
+            <div className="relative flex items-center bg-slate-100/70 dark:bg-white/[0.04] p-1.5 rounded-full border border-slate-200/70 dark:border-white/[0.08] backdrop-blur-md shadow-inner">
               <ul className="flex items-center gap-0.5 list-none">
-                {navLinks.map(({ name, url }, i) => (
-                  <NavItem key={name} href={url} index={i} delay={ANIMATION_DELAY}>
-                    {name}
-                  </NavItem>
-                ))}
+                {desktopLinks.map(({ name, url }, i) => {
+                  const sectionKey = name.toLowerCase();
+                  const isActive = activeSection === sectionKey;
+
+                  return (
+                    <DesktopNavItem
+                      key={name}
+                      name={name}
+                      url={url}
+                      isActive={isActive}
+                      isHovered={hoveredIdx === i}
+                      onHover={() => setHoveredIdx(i)}
+                      onLeave={() => setHoveredIdx(null)}
+                    />
+                  );
+                })}
               </ul>
             </div>
 
-            {/* Action area */}
-            <div className="flex items-center gap-2.5 ml-4">
-              <DarkModeButton
-                variants={slideIn({
-                  delay: ANIMATION_DELAY + (navLinks.length + 1) / 10,
-                  direction: 'down',
-                })}
-                initial="hidden"
-                animate="show"
-              />
+            {/* Actions / Theme Toggle & CTA */}
+            <div className="flex items-center gap-3 pl-3 ml-2 border-l border-slate-200/80 dark:border-white/10">
+              <DarkModeButton />
+
               {cta && (
-                <motion.div
-                  variants={slideIn({
-                    delay: ANIMATION_DELAY + navLinks.length / 10,
-                    direction: 'down',
-                  })}
-                  initial="hidden"
-                  animate="show"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <Button
-                    type="link"
-                    href={cta.url}
-                    sameTab={cta?.sameTab}
-                    className="
-                      !px-4 !py-2 !text-sm !font-semibold !rounded-full
-                      shadow-[0_2px_12px_rgba(0,0,0,0.12)]
-                      hover:shadow-[0_4px_20px_rgba(0,0,0,0.18)]
-                      transition-shadow duration-200
-                    "
-                  >
-                    {cta.title}
-                  </Button>
-                </motion.div>
+                <HolographicCTA
+                  title={cta.title}
+                  url={cta.url}
+                />
               )}
             </div>
           </nav>
 
-          {/* ── Mobile controls ── */}
+          {/* ── 3. Mobile Trigger Controls ── */}
           <div className="flex md:hidden items-center gap-2">
             <DarkModeButton />
             <motion.div whileTap={{ scale: 0.9 }}>
@@ -316,85 +371,112 @@ const Navbar = () => {
               />
             </motion.div>
           </div>
-        </div>
 
-        {/* Scroll progress bar */}
-        {scrolled && <ScrollProgress />}
-      </motion.header>
+          {/* ── 4. Dynamic Pinned Progress Bar ── */}
+          {scrolled && <IslandProgressBar />}
+        </motion.div>
+      </header>
 
-      {/* ── Mobile menu ── */}
+      {/* ── Mobile Full-Scale Glass Drawer ── */}
       <AnimatePresence>
         {navbarCollapsed && isMobile && (
           <>
-            {/* Backdrop */}
+            {/* Ambient Backdrop */}
             <motion.div
-              key="backdrop"
+              key="mobile-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.2 }}
               onClick={close}
-              className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-[2px] md:hidden"
+              className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-md md:hidden"
             />
 
-            {/* Drawer */}
+            {/* Floating Glass Sheet */}
             <motion.nav
-              key="mobile-menu"
+              key="mobile-drawer"
               id="mobile-menu"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -12, scale: 0.97 }}
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 28 }}
               className="
-                fixed top-[68px] left-3 right-3 z-50
-                rounded-2xl md:hidden
-                bg-white/96 dark:bg-slate-900/96
-                backdrop-blur-2xl backdrop-saturate-150
-                border border-slate-100/80 dark:border-white/[0.07]
-                shadow-[0_8px_40px_rgba(0,0,0,0.14),0_2px_8px_rgba(0,0,0,0.08)]
-                dark:shadow-[0_8px_40px_rgba(0,0,0,0.5)]
-                overflow-hidden
+                fixed top-20 left-4 right-4 z-50
+                rounded-3xl md:hidden
+                bg-white/95 dark:bg-[#070b14]/95
+                backdrop-blur-3xl backdrop-saturate-150
+                border border-slate-200/90 dark:border-white/[0.12]
+                shadow-[0_20px_60px_rgba(0,0,0,0.35)]
+                p-6 overflow-hidden
               "
             >
-              {/* Top accent line */}
-              <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-80" />
+              {/* Drawer Top Header */}
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200/80 dark:border-white/10">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-accent">
+                  Navigation
+                </span>
+                <span className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+                  Available for Hire
+                </span>
+              </div>
 
-              <div className="p-4">
-                <ul className="flex flex-col gap-0.5">
-                  {navLinks.map(({ name, url }, i) => (
-                    <NavItem
+              {/* Navigation Links with Monospace Sequence Tags */}
+              <ul className="flex flex-col gap-1.5 list-none">
+                {navLinks.map(({ name, url }, i) => {
+                  const sectionKey = name.toLowerCase();
+                  const isActive = activeSection === sectionKey;
+
+                  return (
+                    <motion.li
                       key={name}
-                      href={url}
-                      index={i}
-                      delay={0}
-                      onClick={close}
-                      mobile
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.04 }}
                     >
-                      {name}
-                    </NavItem>
-                  ))}
-                </ul>
+                      <CLink
+                        href={url || `/#${sectionKey}`}
+                        onClick={close}
+                        className={`
+                          group flex items-center justify-between px-4 py-3.5 rounded-2xl
+                          transition-all duration-200
+                          ${
+                            isActive
+                              ? 'bg-accent/10 text-accent font-semibold border border-accent/20'
+                              : 'text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                          }
+                        `}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono text-xs text-slate-400 group-hover:text-accent transition-colors">
+                            0{i + 1}
+                          </span>
+                          <span className="text-sm">{name}</span>
+                        </div>
+                        <Icon
+                          icon="solar:arrow-right-linear"
+                          width={14}
+                          height={14}
+                          className="text-slate-400 group-hover:translate-x-1 group-hover:text-accent transition-all"
+                        />
+                      </CLink>
+                    </motion.li>
+                  );
+                })}
+              </ul>
 
-                {/* Divider */}
-                <div className="h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-slate-700 to-transparent my-4" />
-
-                {/* Footer row */}
-                <div className="flex items-center justify-between px-1">
-                  {cta && (
-                    <Button
-                      type="link"
-                      href={cta.url}
-                      sameTab={cta?.sameTab}
-                      className="!text-sm !px-4 !py-2 !rounded-full"
-                    >
-                      {cta.title}
-                    </Button>
-                  )}
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500 tracking-wider uppercase font-medium">
-                    Portfolio
-                  </p>
-                </div>
+              {/* Bottom Drawer Actions */}
+              <div className="mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-col gap-3">
+                {cta && (
+                  <Button
+                    type="link"
+                    href={cta.url}
+                    sameTab={cta?.sameTab}
+                    className="w-full text-center !py-3 !rounded-2xl !font-mono !text-xs !uppercase !tracking-wider shadow-lg shadow-accent/20"
+                  >
+                    {cta.title}
+                  </Button>
+                )}
               </div>
             </motion.nav>
           </>

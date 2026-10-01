@@ -10,13 +10,26 @@ export const socialLinks: StringKeyValueType = {
 export const author = {
   name: 'Vinay Khapare',
   email: 'vinaykhapareedu@gmail.com',
+  location: 'Maharashtra, India',
+  title: 'Full-Stack Developer & Software Engineer',
 };
 
 export const seoData = {
-  title: 'Vinay Khapare | Full-Stack Developer',
+  title: 'Vinay Khapare | Full-Stack Developer & Software Engineer',
   description:
-    'Vinay Khapare is a Full-Stack developer who specializes in building (and occasionally designing) exceptional visual interfaces.',
+    'Vinay Khapare is a Full-Stack Developer crafting reliable backend architectures, modern web apps with React, Next.js, TypeScript, .NET, and exceptional digital experiences.',
   author: author.name,
-  image:
-    ''
+  image: '/og-image.jpg',
+  url: 'https://vinaykhapare.dev',
+  keywords: [
+    'Vinay Khapare',
+    'Full-Stack Developer',
+    'Frontend Engineer',
+    'Backend Developer',
+    'React',
+    'Next.js',
+    'TypeScript',
+    'Node.js',
+    'Portfolio',
+  ],
 };

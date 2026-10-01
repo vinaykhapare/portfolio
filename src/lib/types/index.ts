@@ -47,6 +47,29 @@ export type StringKeyValueType = {
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
 
-export type SoftwareSkillType = { name: string; icon: string };
+export type SkillCategory =
+  | 'frontend'
+  | 'backend'
+  | 'database'
+  | 'languages'
+  | 'tools';
+
+export type ExperienceTag =
+  | 'Daily Driver'
+  | 'Production'
+  | 'Internship'
+  | 'Academic'
+  | 'Currently Building';
+
+export type SoftwareSkillType = {
+  name: string;
+  icon: string;
+  category?: SkillCategory;
+  isCore?: boolean;
+  tag?: ExperienceTag;
+  description?: string;
+  proficiency?: number;
+  level?: string;
+};
 
 export type BreakpointType = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';

@@ -3,61 +3,125 @@
 @tailwind utilities;
 
 @layer base {
-  /* Color variables for future use */
   :root {
-    /* --color-bg: #fcfaf8; */
-    /* --color-accent: #14cf93; */
-    /* --color-accent: ##64ffda; */
-    /* --color-accent: #61dafb); */
-    /* --color-text: #383838; */
-    /* --color-dark-2: #282828; */
-    /* --color-dark-3: #a2a2a2; */
-
-    /* Light Theme */
-    --color-bg: theme(colors.slate.50);
-    --color-bg-secondary: theme(colors.white);
-    --color-accent: theme(colors.sky.500);
-    --color-accent-light: theme(colors.sky.500/0.1);
-    --color-accent-torch: theme(colors.blue.700/0.15);
-    --color-text: theme(colors.slate.600);
-    --color-dark-1: theme(colors.slate.900);
-    --color-dark-2: theme(colors.slate.700);
-    --color-dark-3: theme(colors.slate.300);
+    /* Light Theme - Clean, Modern Slate/Sky Palette */
+    --color-bg: #f8fafc;
+    --color-bg-secondary: #ffffff;
+    --color-accent-rgb: 2 132 199;
+    --color-accent: #0284c7;
+    --color-accent-light: rgba(2, 132, 199, 0.08);
+    --color-accent-torch: rgba(14, 165, 233, 0.12);
+    --color-text: #475569;
+    --color-dark-1: #0f172a;
+    --color-dark-2: #1e293b;
+    --color-dark-3: #cbd5e1;
+    --color-border: #e2e8f0;
   }
 
-  /* Dark Theme */
   .dark {
-    --color-bg: theme(colors.slate.900);
-    --color-bg-secondary: theme(colors.slate.800);
-    --color-accent: theme(colors.sky.400);
-    --color-accent-light: theme(colors.sky.400/0.1);
-    --color-text: theme(colors.slate.400);
-    --color-dark-1: theme(colors.slate.200);
-    --color-dark-2: theme(colors.slate.300);
-    --color-dark-3: theme(colors.slate.700);
+    /* Dark Theme - Sleek Deep Slate/Midnight (Linear / Vercel Aesthetic) */
+    --color-bg: #030712;
+    --color-bg-secondary: #0b0f19;
+    --color-accent-rgb: 56 189 248;
+    --color-accent: #38bdf8;
+    --color-accent-light: rgba(56, 189, 248, 0.1);
+    --color-accent-torch: rgba(56, 189, 248, 0.12);
+    --color-text: #94a3b8;
+    --color-dark-1: #f8fafc;
+    --color-dark-2: #e2e8f0;
+    --color-dark-3: #1e293b;
+    --color-border: rgba(255, 255, 255, 0.08);
   }
 
   @font-face {
     font-family: 'agustina';
     src: url('/fonts/Agustina-Signature.otf') format('opentype');
+    font-display: swap;
   }
 
-  * {
-    @apply focus:outline-dashed outline-[3px] outline-offset-4 outline-accent;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans transition-colors duration-300;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
 
   ::selection {
-    @apply dark:bg-slate-600/30 bg-slate-400/30 text-accent;
+    background-color: rgba(56, 189, 248, 0.25);
+    color: var(--color-accent);
+  }
+
+  /* Accessible focus rings only for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 }
 
-/* TYPOGRAPHY */
+/* Glassmorphism & UI Utilities */
+@layer components {
+  .glass-card {
+    @apply bg-white/95 dark:bg-[#0b0f19]/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)];
+  }
 
-.heading-secondary,
-.h2 {
-  @apply text-3xl sm:text-4xl capitalize font-medium mb-8 sm:mb-12 text-dark-2;
+  .glass-pill {
+    @apply bg-slate-100/90 dark:bg-white/[0.05] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08];
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 32px -6px rgba(56, 189, 248, 0.28);
+  }
+
+  .glow-subtle {
+    box-shadow: 0 0 20px -4px rgba(56, 189, 248, 0.15);
+  }
+
+  /* Typography Scale */
+  .heading-hero {
+    @apply font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05];
+  }
+
+  .heading-secondary,
+  .h2 {
+    @apply font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-tight;
+  }
+
+  .heading-tertiary,
+  .h3 {
+    @apply font-heading text-lg sm:text-xl md:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-accent;
+  }
 }
-.heading-tertiary,
-.h3 {
-  @apply text-xl sm:text-2xl tracking-wide capitalize font-medium text-dark-2;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(14, 165, 233, 0.45);
 }

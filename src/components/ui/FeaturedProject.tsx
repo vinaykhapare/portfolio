@@ -1,255 +1,254 @@
+'use client';
+
 import { FeaturedProjectType } from '@/lib/types';
-import { blurImageURL } from '@/lib/utils/config';
 import { cn } from '@/lib/utils/helper';
 
 import { Icon } from '@iconify/react';
-import { motion, MotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 
-interface Props extends FeaturedProjectType, MotionProps {
+interface Props extends FeaturedProjectType {
   align?: 'left' | 'right';
+  index?: number;
 }
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
+const getDomain = (url: string) => {
+  try {
+    return new URL(url).hostname.replace('www.', '');
+  } catch {
+    return url;
+  }
+};
 
-const TagList = ({ tags, align }: { tags: string[]; align: 'left' | 'right' }) => (
-  <div className={cn('flex flex-wrap gap-2', align === 'right' ? 'justify-end' : 'justify-start')}>
-    {tags.map((tag) => (
-      <span
-        key={tag.replaceAll(' ', '')}
-        className="font-mono text-[10px] tracking-widest uppercase
-          px-2.5 py-1 rounded-full
-          bg-accent/10 border border-accent/20 text-accent"
-      >
-        {tag}
-      </span>
-    ))}
-  </div>
-);
-
-const ProjectLinks = ({
-  repo, url, align,
-}: {
-  repo?: string; url: string; align: 'left' | 'right';
-}) => (
-  <div className={cn('flex items-center gap-4', align === 'right' ? 'justify-end' : 'justify-start')}>
-    {repo && (
-      <a href={repo} target="_blank" rel="noopener noreferrer"
-        aria-label="View source on GitHub"
-        className="text-slate-400 hover:text-accent transition-colors duration-200">
-        <Icon icon="tabler:brand-github" width={20} height={20} />
-      </a>
-    )}
-    <a href={url} target="_blank" rel="noopener noreferrer"
-      aria-label="Open live project"
-      className="text-slate-400 hover:text-accent transition-colors duration-200">
-      <Icon icon="ci:external-link" width={20} height={20} />
-    </a>
-  </div>
-);
-
-// ─── Main ─────────────────────────────────────────────────────────────────────
+const getCategoryLabel = (name: string) => {
+  const lower = name.toLowerCase();
+  if (lower.includes('event')) return 'Full-Stack Web Application';
+  if (lower.includes('mark') || lower.includes('view')) return 'Real-Time Developer Tool';
+  if (lower.includes('charity')) return 'Philanthropy & Cloud Platform';
+  if (lower.includes('note')) return 'Productivity & Management System';
+  return 'Full-Stack Application';
+};
 
 const FeaturedProject = ({
-  img, name, url, repo,
-  description, tasks, tags,
+  img,
+  name,
+  url,
+  repo,
+  description,
+  tasks,
+  tags,
   align = 'left',
-  ...rest
+  index = 0,
 }: Props) => {
-  const isLeft = align === 'left';
+  const isImageRight = align === 'right' || index % 2 === 0;
+  const domain = getDomain(url);
+  const category = getCategoryLabel(name);
 
   return (
     <motion.article
       aria-label={`Featured project: ${name}`}
-      className="relative w-full"
-      {...rest}
+      className="relative z-10 w-full"
     >
-
-      {/* ── DESKTOP ── true overlap layout ───────────────────────────────── */}
-      <div className="hidden lg:block relative w-full h-[420px]">
-
-        {/* ── Image panel — 65% wide, flush to one side ── */}
+      {/* ── Main Showcase Card Container (Zero Overlapping, Layered Depth) ──── */}
+      <div className="group relative rounded-3xl bg-white/95 dark:bg-[#0b0f19]/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] p-6 sm:p-8 lg:p-10 shadow-xl shadow-slate-200/40 dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/5">
+        
+        {/* Top-Edge Hardware Highlight Line */}
         <div
-          className={cn(
-            'absolute top-0 bottom-0 w-[65%] rounded-2xl overflow-hidden group',
-            isLeft ? 'right-0' : 'left-0'
-          )}
-        >
-          <Image
-            src={img}
-            alt={name}
-            fill
-            sizes="65vw"
-            className="object-cover transition-transform duration-700 ease-out
-              group-hover:scale-[1.04]"
-            placeholder="blur"
-            blurDataURL={blurImageURL}
-            priority
-          />
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-3xl bg-gradient-to-r from-transparent via-accent/30 dark:via-white/15 to-transparent"
+        />
 
-          {/* Directional gradient so text card reads clearly over image edge */}
+        {/* Ambient Corner Backlight (Strictly behind content with -z-10) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-accent/[0.07] blur-3xl -z-10 group-hover:bg-accent/[0.12] transition-colors duration-500"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-sky-500/[0.05] blur-3xl -z-10 group-hover:bg-sky-500/[0.08] transition-colors duration-500"
+        />
+
+        {/* ── Side-by-Side Content Grid (Zero Collision) ───────────────────── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          {/* ── Text Details Column ────────────────────────────────────────── */}
           <div
             className={cn(
-              'absolute inset-0 pointer-events-none',
-              isLeft
-                ? 'bg-gradient-to-r from-white/0 via-white/0 to-white/10 dark:to-slate-950/20'
-                : 'bg-gradient-to-l from-white/0 via-white/0 to-white/10 dark:to-slate-950/20'
+              'flex flex-col justify-center space-y-5 order-2',
+              isImageRight ? 'lg:col-span-6 lg:order-1' : 'lg:col-span-6 lg:order-2'
             )}
-          />
+          >
+            {/* Metadata Bar */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/25 text-accent shadow-sm">
+                0{index + 1}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+                {category}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 ml-auto font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Demo
+              </span>
+            </div>
 
-          {/* Dark scrim — lightens on hover */}
-          <div className="absolute inset-0 bg-slate-900/25 group-hover:bg-slate-900/10
-            transition-colors duration-400" />
-
-          {/* Invisible full-area link */}
-          <Link href={url} target="_blank" rel="noopener noreferrer"
-            className="absolute inset-0 z-10" aria-label={`Open ${name}`} />
-        </div>
-
-        {/* ── Text card — 52% wide, centred vertically, overlapping image ── */}
-        <div
-          className={cn(
-            'absolute top-1/2 -translate-y-1/2 w-[52%] z-20',
-            isLeft ? 'left-0' : 'right-0'
-          )}
-        >
-          {/* Glassmorphism card */}
-          <div className="
-            rounded-2xl p-7
-            bg-white/90 dark:bg-slate-900/90
-            backdrop-blur-md
-            border border-white/60 dark:border-slate-700/50
-            shadow-2xl shadow-slate-300/30 dark:shadow-slate-950/60
-          ">
-            {/* Featured label */}
-            <p className="font-mono text-[10px] tracking-widest uppercase
-              text-accent/80 mb-3">
-              Featured Project
-            </p>
-
-            {/* Project name */}
-            <h3 className="text-xl font-bold tracking-tight mb-4
-              text-slate-900 dark:text-slate-100 leading-snug">
-              <a href={url} target="_blank" rel="noopener noreferrer"
-                className="hover:text-accent transition-colors duration-200">
-                {name}
+            {/* Project Title */}
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent transition-colors duration-200 inline-flex items-center gap-2 group/title"
+              >
+                <span>{name}</span>
+                <span className="text-base text-accent opacity-0 -translate-x-1 group-hover/title:opacity-100 group-hover/title:translate-x-0 transition-all duration-200">
+                  ↗
+                </span>
               </a>
             </h3>
 
-            {/* Description */}
-            <p className="text-sm leading-relaxed mb-4
-              text-slate-600 dark:text-slate-400">
+            {/* Overview Description */}
+            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
               {description}
             </p>
 
-            {/* Tasks divider */}
+            {/* Architecture & Engineering Highlights Inset Card */}
             {tasks && (
-              <div className="mb-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700/60" />
-                  <span className="font-mono text-[9px] tracking-widest uppercase
-                    text-slate-400 dark:text-slate-500 shrink-0">
-                    Tasks & Achievements
-                  </span>
-                  <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700/60" />
+              <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] shadow-sm space-y-1.5">
+                <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
+                  <Icon icon="solar:cpu-bolt-bold-duotone" width={16} height={16} />
+                  <span>Architecture & Key Highlights</span>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {tasks}
                 </p>
               </div>
             )}
 
-            {/* Footer: tags + links */}
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <TagList tags={tags} align={isLeft ? 'left' : 'right'} />
-              <ProjectLinks repo={repo} url={url} align={isLeft ? 'right' : 'left'} />
+            {/* Tech Stack Pills */}
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-accent/40 hover:text-accent transition-colors"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Action CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open live demo for ${name}`}
+                className="
+                  inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+                  font-mono text-xs sm:text-sm font-semibold text-white bg-accent
+                  shadow-md shadow-accent/20 hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/30
+                  active:scale-[0.98] transition-all duration-200
+                "
+              >
+                <span>Live Demo</span>
+                <Icon icon="solar:arrow-right-up-linear" width={16} height={16} />
+              </a>
+
+              {repo && (
+                <a
+                  href={repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${name} source code on GitHub`}
+                  className="
+                    inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+                    font-mono text-xs sm:text-sm font-medium
+                    text-slate-700 dark:text-slate-300 bg-slate-100/90 dark:bg-white/[0.05]
+                    border border-slate-200 dark:border-white/10
+                    hover:border-accent/40 hover:text-accent
+                    active:scale-[0.98] transition-all duration-200
+                  "
+                >
+                  <Icon icon="tabler:brand-github" width={18} height={18} />
+                  <span>Source Code</span>
+                </a>
+              )}
             </div>
           </div>
 
-          {/* Accent corner pip */}
+          {/* ── Visual Preview Column (Completely Separated, Zero Overlap) ──── */}
           <div
             className={cn(
-              'absolute -bottom-2 w-4 h-4 rounded-full bg-accent',
-              'ring-4 ring-white dark:ring-slate-900',
-              isLeft ? '-left-2' : '-right-2'
+              'order-1 w-full',
+              isImageRight ? 'lg:col-span-6 lg:order-2' : 'lg:col-span-6 lg:order-1'
             )}
-          />
-        </div>
+          >
+            {/* Realistic Browser Window Shell */}
+            <div className="relative rounded-2xl overflow-hidden bg-slate-100/90 dark:bg-slate-950 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-slate-200/30 dark:shadow-slate-950/60 transition-all duration-500 group-hover:border-accent/40 group-hover:shadow-xl">
+              
+              {/* Browser Window Title Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-slate-200/70 dark:bg-white/[0.04] border-b border-slate-200/70 dark:border-white/[0.06]">
+                {/* macOS Window Controls */}
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                </div>
 
-        {/* Project index watermark */}
-        <div
-          className={cn(
-            'absolute bottom-4 font-mono font-black text-[5rem] leading-none select-none pointer-events-none',
-            'text-slate-100 dark:text-slate-800/50',
-            isLeft ? 'right-6' : 'left-6'
-          )}
-          aria-hidden
-        >
-        </div>
-      </div>
+                {/* Secure URL Address Bar */}
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/80 dark:bg-black/40 border border-slate-200/60 dark:border-white/5 font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs shadow-inner hover:text-accent hover:border-accent/30 transition-colors"
+                  aria-label={`Open ${domain} in new tab`}
+                >
+                  <Icon icon="solar:lock-bold" width={10} height={10} className="text-emerald-500 shrink-0" />
+                  <span className="truncate">{domain}</span>
+                </a>
 
-      {/* ── MOBILE ───────────────────────────────────────────────────────── */}
-      <div className="lg:hidden rounded-2xl overflow-hidden
-        bg-white dark:bg-slate-800/90
-        border border-slate-100 dark:border-slate-700/40
-        shadow-lg shadow-slate-200/50 dark:shadow-slate-900/60">
-
-        {/* Image with floating label */}
-        <div className="relative h-52 w-full overflow-hidden group">
-          <Image
-            src={img} alt={name} fill sizes="100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-            placeholder="blur" blurDataURL={blurImageURL}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          <Link href={url} target="_blank" rel="noopener noreferrer"
-            className="absolute inset-0 z-10" />
-
-          {/* Name over image */}
-          <div className="absolute bottom-0 left-0 right-0 z-20 p-4">
-            <p className="font-mono text-[9px] tracking-widest uppercase text-white/60 mb-1">
-              Featured Project
-            </p>
-            <h3 className="text-base font-bold text-white leading-snug">
-              <a href={url} target="_blank" rel="noopener noreferrer"
-                className="hover:text-accent transition-colors duration-200">
-                {name}
-              </a>
-            </h3>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="p-5 space-y-4">
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            {description}
-          </p>
-
-          {tasks && (
-            <div className="space-y-2">
-              <p className="font-mono text-[9px] tracking-widest uppercase text-accent/70">
-                Tasks / Achievements
-              </p>
-              <div className="space-y-1.5">
-                {tasks.split(',').map((task) => (
-                  <div key={task.slice(0, 10)}
-                    className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-accent/60 shrink-0" />
-                    <span>{task.trim()}</span>
-                  </div>
-                ))}
+                {/* External Link Quick Action */}
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-accent transition-colors"
+                  aria-label={`Open ${name} in new tab`}
+                >
+                  <Icon icon="solar:arrow-right-up-linear" width={14} height={14} />
+                </a>
               </div>
-            </div>
-          )}
 
-          <div className="flex items-center justify-between pt-1 flex-wrap gap-2">
-            <TagList tags={tags} align="left" />
-            <ProjectLinks repo={repo} url={url} align="right" />
+              {/* Responsive Aspect-Ratio Image Container - Fully Clickable */}
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit live site for ${name}`}
+                className="relative aspect-[16/10] w-full block overflow-hidden bg-slate-900 dark:bg-slate-950 cursor-pointer"
+              >
+                <Image
+                  src={img}
+                  alt={`${name} production interface preview`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  priority={index === 0}
+                />
+
+                <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors duration-300 flex items-center justify-center">
+                  <span className="opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 px-4 py-2 rounded-xl bg-slate-900/90 text-white font-mono text-xs font-semibold backdrop-blur-md border border-white/20 shadow-lg inline-flex items-center gap-1.5 hover:scale-105 active:scale-95">
+                    <span>Visit Live Site</span>
+                    <Icon icon="solar:arrow-right-up-linear" width={14} height={14} />
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
+
         </div>
       </div>
-
     </motion.article>
   );
 };
