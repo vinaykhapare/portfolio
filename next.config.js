@@ -48,6 +48,26 @@ module.exports = {
         hostname: 'getlifegard.vercel.app',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'api.microlink.io',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.microlink.io',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 's0.wp.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'image.thum.io',
+        pathname: '/**',
+      },
     ],
   },
 };

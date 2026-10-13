@@ -10,7 +10,7 @@ import { Metadata } from 'next';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.NODE_ENV === 'production' ? 'https://vinaykhapare.dev' : 'http://localhost:3000');
+  (process.env.NODE_ENV === 'production' ? 'https://vinaykhapare.vercel.app' : 'http://localhost:3000');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://vinaykhapare.dev',
+    url: 'https://vinaykhapare.vercel.app',
     title: seoData.title,
     description: seoData.description,
     siteName: `${author.name} Portfolio`,
@@ -84,12 +84,12 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://vinaykhapare.dev/#person',
+      '@id': 'https://vinaykhapare.vercel.app/#person',
       name: author.name,
       jobTitle: 'Full-Stack Developer',
       description: seoData.description,
       email: author.email,
-      url: 'https://vinaykhapare.dev',
+      url: 'https://vinaykhapare.vercel.app',
       sameAs: [
         socialLinks.github,
         socialLinks.linkedin,
@@ -113,12 +113,12 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://vinaykhapare.dev/#website',
-      url: 'https://vinaykhapare.dev',
+      '@id': 'https://vinaykhapare.vercel.app/#website',
+      url: 'https://vinaykhapare.vercel.app',
       name: `${author.name} Portfolio`,
       description: seoData.description,
       publisher: {
-        '@id': 'https://vinaykhapare.dev/#person',
+        '@id': 'https://vinaykhapare.vercel.app/#person',
       },
       inLanguage: 'en-US',
     },

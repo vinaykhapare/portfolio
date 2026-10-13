@@ -3,27 +3,20 @@
 import { FeaturedProjectType } from '@/lib/types';
 import { cn } from '@/lib/utils/helper';
 
+import LiveWebsitePreview from './LiveWebsitePreview';
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 
 interface Props extends FeaturedProjectType {
   align?: 'left' | 'right';
   index?: number;
 }
 
-const getDomain = (url: string) => {
-  try {
-    return new URL(url).hostname.replace('www.', '');
-  } catch {
-    return url;
-  }
-};
-
 const getCategoryLabel = (name: string) => {
   const lower = name.toLowerCase();
   if (lower.includes('event')) return 'Full-Stack Web Application';
-  if (lower.includes('mark') || lower.includes('view')) return 'Real-Time Developer Tool';
+  if (lower.includes('mark') || lower.includes('view'))
+    return 'Real-Time Developer Tool';
   if (lower.includes('charity')) return 'Philanthropy & Cloud Platform';
   if (lower.includes('note')) return 'Productivity & Management System';
   return 'Full-Stack Application';
@@ -41,7 +34,6 @@ const FeaturedProject = ({
   index = 0,
 }: Props) => {
   const isImageRight = align === 'right' || index % 2 === 0;
-  const domain = getDomain(url);
   const category = getCategoryLabel(name);
 
   return (
@@ -51,7 +43,6 @@ const FeaturedProject = ({
     >
       {/* ── Main Showcase Card Container (Zero Overlapping, Layered Depth) ──── */}
       <div className="group relative rounded-3xl bg-white/95 dark:bg-[#0b0f19]/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] p-6 sm:p-8 lg:p-10 shadow-xl shadow-slate-200/40 dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/5">
-        
         {/* Top-Edge Hardware Highlight Line */}
         <div
           aria-hidden="true"
@@ -70,12 +61,13 @@ const FeaturedProject = ({
 
         {/* ── Side-by-Side Content Grid (Zero Collision) ───────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
           {/* ── Text Details Column ────────────────────────────────────────── */}
           <div
             className={cn(
               'flex flex-col justify-center space-y-5 order-2',
-              isImageRight ? 'lg:col-span-6 lg:order-1' : 'lg:col-span-6 lg:order-2'
+              isImageRight
+                ? 'lg:col-span-6 lg:order-1'
+                : 'lg:col-span-6 lg:order-2'
             )}
           >
             {/* Metadata Bar */}
@@ -116,7 +108,11 @@ const FeaturedProject = ({
             {tasks && (
               <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] shadow-sm space-y-1.5">
                 <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
-                  <Icon icon="solar:cpu-bolt-bold-duotone" width={16} height={16} />
+                  <Icon
+                    icon="solar:cpu-bolt-bold-duotone"
+                    width={16}
+                    height={16}
+                  />
                   <span>Architecture & Key Highlights</span>
                 </div>
                 <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -152,7 +148,11 @@ const FeaturedProject = ({
                 "
               >
                 <span>Live Demo</span>
-                <Icon icon="solar:arrow-right-up-linear" width={16} height={16} />
+                <Icon
+                  icon="solar:arrow-right-up-linear"
+                  width={16}
+                  height={16}
+                />
               </a>
 
               {repo && (
@@ -177,76 +177,22 @@ const FeaturedProject = ({
             </div>
           </div>
 
-          {/* ── Visual Preview Column (Completely Separated, Zero Overlap) ──── */}
+          {/* ── Visual Preview Column (Live Website Preview / Dynamic Screenshot) ──── */}
           <div
             className={cn(
               'order-1 w-full',
-              isImageRight ? 'lg:col-span-6 lg:order-2' : 'lg:col-span-6 lg:order-1'
+              isImageRight
+                ? 'lg:col-span-6 lg:order-2'
+                : 'lg:col-span-6 lg:order-1'
             )}
           >
-            {/* Realistic Browser Window Shell */}
-            <div className="relative rounded-2xl overflow-hidden bg-slate-100/90 dark:bg-slate-950 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-slate-200/30 dark:shadow-slate-950/60 transition-all duration-500 group-hover:border-accent/40 group-hover:shadow-xl">
-              
-              {/* Browser Window Title Bar */}
-              <div className="flex items-center justify-between px-4 py-3 bg-slate-200/70 dark:bg-white/[0.04] border-b border-slate-200/70 dark:border-white/[0.06]">
-                {/* macOS Window Controls */}
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                </div>
-
-                {/* Secure URL Address Bar */}
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/80 dark:bg-black/40 border border-slate-200/60 dark:border-white/5 font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs shadow-inner hover:text-accent hover:border-accent/30 transition-colors"
-                  aria-label={`Open ${domain} in new tab`}
-                >
-                  <Icon icon="solar:lock-bold" width={10} height={10} className="text-emerald-500 shrink-0" />
-                  <span className="truncate">{domain}</span>
-                </a>
-
-                {/* External Link Quick Action */}
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-accent transition-colors"
-                  aria-label={`Open ${name} in new tab`}
-                >
-                  <Icon icon="solar:arrow-right-up-linear" width={14} height={14} />
-                </a>
-              </div>
-
-              {/* Responsive Aspect-Ratio Image Container - Fully Clickable */}
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit live site for ${name}`}
-                className="relative aspect-[16/10] w-full block overflow-hidden bg-slate-900 dark:bg-slate-950 cursor-pointer"
-              >
-                <Image
-                  src={img}
-                  alt={`${name} production interface preview`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  priority={index === 0}
-                />
-
-                <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors duration-300 flex items-center justify-center">
-                  <span className="opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 px-4 py-2 rounded-xl bg-slate-900/90 text-white font-mono text-xs font-semibold backdrop-blur-md border border-white/20 shadow-lg inline-flex items-center gap-1.5 hover:scale-105 active:scale-95">
-                    <span>Visit Live Site</span>
-                    <Icon icon="solar:arrow-right-up-linear" width={14} height={14} />
-                  </span>
-                </div>
-              </a>
-            </div>
+            <LiveWebsitePreview
+              url={url}
+              fallbackImg={img}
+              title={name}
+              priority={index === 0}
+            />
           </div>
-
         </div>
       </div>
     </motion.article>

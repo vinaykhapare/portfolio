@@ -20,7 +20,7 @@ export const seoData = {
     'Vinay Khapare is a Full-Stack Developer crafting reliable backend architectures, modern web apps with React, Next.js, TypeScript, .NET, and exceptional digital experiences.',
   author: author.name,
   image: '/og-image.jpg',
-  url: 'https://vinaykhapare.dev',
+  url: 'https://vinaykhapare.vercel.app',
   keywords: [
     'Vinay Khapare',
     'Full-Stack Developer',

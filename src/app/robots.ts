@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://vinaykhapare.dev/sitemap.xml',
-    host: 'https://vinaykhapare.dev',
+    sitemap: 'https://vinaykhapare.vercel.app/sitemap.xml',
+    host: 'https://vinaykhapare.vercel.app',
   };
 }
