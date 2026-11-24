@@ -53,10 +53,9 @@ const TabList = ({ experiences }: Props) => {
                 relative px-5 py-3.5 text-left font-mono text-xs sm:text-sm
                 transition-all duration-200 shrink-0 lg:w-full rounded-r-xl
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
-                ${
-                  isActive
-                    ? 'text-accent font-semibold bg-accent/10 lg:-ml-[2px] lg:border-l-2 lg:border-accent'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100/60 dark:hover:bg-slate-800/40'
+                ${isActive
+                  ? 'text-accent font-semibold bg-accent/10 lg:-ml-[2px] lg:border-l-2 lg:border-accent'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100/60 dark:hover:bg-slate-800/40'
                 }
               `}
             >
@@ -113,7 +112,9 @@ const TabList = ({ experiences }: Props) => {
               <div className="w-fit">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent/10 border border-accent/25 text-accent">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  {current.upto.toString().toLowerCase().includes('current') ? 'Active Role' : 'Completed'}
+                  {['current', 'present'].includes(current.upto.toString().toLowerCase())
+                    ? 'Active'
+                    : 'Completed'}
                 </span>
               </div>
             </div>

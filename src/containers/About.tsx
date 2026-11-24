@@ -91,8 +91,8 @@ const About = () => {
               <span className="font-semibold text-slate-900 dark:text-slate-100">
                 Vinay Khapare
               </span>
-              , a software developer and final-year engineering student passionate about designing and building
-              high-performance web applications and resilient backend services.
+              , A passionate Software Developer and B.Tech graduate with a strong interest in building scalable web applications,
+              developing robust backend systems, and creating efficient, user-focused software solutions.
             </p>
 
             <p>
@@ -101,8 +101,19 @@ const About = () => {
               feel effortlessly fast, accessible, and intuitive.
             </p>
 
+
+
             <p>
-              I recently interned at{' '}
+              I currently work as a System Engineer at{' '}
+              <a
+                href="https://www.tcs.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent hover:underline underline-offset-4"
+              >
+                Tata Consultancy Services (TCS)
+              </a>
+              . Previously, I completed my internship at{' '}
               <a
                 href="https://www.maximusinfoware.in/"
                 target="_blank"
@@ -111,12 +122,14 @@ const About = () => {
               >
                 Maximus Infoware
               </a>{' '}
-              working in the FinTech banking reconciliation domain, and served as President of the{' '}
+              in the FinTech banking reconciliation domain and served as President of the{' '}
               <span className="font-medium text-slate-900 dark:text-slate-100">
                 CodeChef Campus Chapter
               </span>
               , mentoring students in algorithms and full-stack development.
             </p>
+
+
           </motion.div>
 
           {/* Quick Facts Grid */}
