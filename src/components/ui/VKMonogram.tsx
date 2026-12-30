@@ -2,78 +2,56 @@
 
 import React from 'react';
 
-interface VMonogramProps {
+interface VKMonogramProps {
   size?: number;
   className?: string;
 }
 
-export const VMonogram: React.FC<VMonogramProps> = ({
-  size = 24,
+export const VKMonogram: React.FC<VKMonogramProps> = ({
+  size = 20,
   className = '',
 }) => {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 40 40"
+      viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        {/* Premium Gradient */}
-        <linearGradient
-          id="vGradient"
-          x1="8"
-          y1="8"
-          x2="32"
-          y2="32"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="50%" stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#a855f7" />
-        </linearGradient>
-
-        {/* Glow */}
-        <filter
-          id="vGlow"
-          x="-50%"
-          y="-50%"
-          width="200%"
-          height="200%"
-        >
-          <feDropShadow
-            dx="0"
-            dy="0"
-            stdDeviation="2.5"
-            floodColor="#6366f1"
-            floodOpacity="0.45"
-          />
-        </filter>
-      </defs>
-
-      {/* Luxury Geometric V */}
+      {/* Geometric V */}
       <path
-        d="M10 10 L20 30 L30 10"
-        stroke="url(#vGradient)"
-        strokeWidth="4"
+        d="M3.25 6.5L7.75 17.5L12.25 6.5"
+        stroke="currentColor"
+        strokeWidth="1.9"
         strokeLinecap="round"
         strokeLinejoin="round"
-        filter="url(#vGlow)"
       />
-
-      {/* Inner Accent Cut */}
+      {/* Architectural K with clean separation */}
       <path
-        d="M16 10 L20 19 L24 10"
-        stroke="url(#vGradient)"
-        strokeWidth="2"
+        d="M15.25 6.5V17.5"
+        stroke="currentColor"
+        strokeWidth="1.9"
         strokeLinecap="round"
-        opacity="0.65"
+      />
+      <path
+        d="M20.5 6.5L15.5 12"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17.1 10.4L20.75 17.5"
+        stroke="var(--color-accent)"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
 };
 
-export default VMonogram;
+export default VKMonogram;

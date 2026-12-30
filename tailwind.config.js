@@ -5,35 +5,30 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-roboto-mono)', 'monospace'],
-        signature: ['agustina', 'sans-serif'],
+        wordmark: ['var(--font-wordmark)', 'ui-monospace', 'monospace'],
+        display: ['var(--font-newsreader)', 'Georgia', 'serif'],
+        heading: ['var(--font-plex-sans)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-plex-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
       },
       screens: {
         xs: '375px',
       },
       colors: {
         bg: 'var(--color-bg)',
-        'bg-secondary': 'var(--color-bg-secondary)',
+        surface: 'var(--color-surface)',
+        'surface-recessed': 'var(--color-surface-recessed)',
+        ink: 'var(--color-ink)',
+        'ink-secondary': 'var(--color-ink-secondary)',
+        'ink-muted': 'var(--color-ink-muted)',
+        line: 'var(--color-border)',
+        'line-strong': 'var(--color-border-strong)',
         accent: 'rgb(var(--color-accent-rgb) / <alpha-value>)',
-        'accent-light': 'var(--color-accent-light)',
-        text: 'var(--color-text)',
-        'dark-1': 'var(--color-dark-1)',
-        'dark-2': 'var(--color-dark-2)',
-        'dark-3': 'var(--color-dark-3)',
+        'accent-ink': 'var(--color-accent-ink)',
+        'accent-subtle': 'var(--color-accent-subtle)',
       },
       transitionTimingFunction: {
-        'in-scroll': 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-        subtle: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      },
-      gridTemplateColumns: {
-        'auto-300': 'repeat(auto-fill, minmax(300px, 1fr))',
-        'auto-250': 'repeat(auto-fill, minmax(250px, 1fr))',
-      },
-      backgroundImage: {
-        torch:
-          'radial-gradient(525px at 50% 50%, var(--color-accent-torch), transparent 80%)',
+        ledger: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

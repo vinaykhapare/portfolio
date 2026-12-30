@@ -3,7 +3,6 @@ import {
   ExperienceType,
   FeaturedProjectType,
   NavLinkType,
-  ProjectType,
   SocialLinkType,
   SoftwareSkillType,
 } from '.';
@@ -35,27 +34,12 @@ export interface AboutSectionType extends Section {
   img: string;
 }
 
-type SkillType = {
-  id: string;
-  title: string;
-  lottie: {
-    light: string;
-    dark: string;
-  };
-  points: string[];
-  softwareSkills: SoftwareSkillType[];
-};
-
 export interface SkillsSectionType extends Section {
-  skills: SkillType[];
+  softwareSkills: SoftwareSkillType[];
 }
 
 export interface ExperienceSectionType extends Section {
   experiences: ExperienceType[];
-}
-
-export interface ProjectsSectionType extends Section {
-  projects: ProjectType[];
 }
 
 export interface FeaturedProjectsSectionType extends Section {

@@ -2,11 +2,11 @@ import { author } from '@/lib/content/portfolio';
 import { ContactSectionType } from '@/lib/types/sections';
 
 export const contactSection: ContactSectionType = {
-  title: 'GET IN TOUCH',
-  subtitle: "what's next",
+  title: 'Contact',
+  subtitle: 'Direct correspondence',
   paragraphs: [
-    'I’m currently looking for a remote job or any new opportunities.',
-    'Whether you have a project to discuss or just want to say hi, my inbox is open for all!',
+    'Open to discussions around backend systems, full-stack product engineering, and remote engineering roles.',
+    'Send an email directly or copy the address below.',
   ],
   link: `mailto:${author.email}`,
 };

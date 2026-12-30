@@ -2,7 +2,7 @@ import { author, seoData, socialLinks } from '@/lib/content/portfolio';
 import ThemeProvider from '@/lib/hooks/use-theme';
 import fontVariables from '@/lib/utils/fonts';
 
-import Cursor from '@/components/ui/Cursor';
+import MotionRoot from '@/components/ui/MotionRoot';
 
 import '../styles/globals.css';
 import { Analytics } from '@vercel/analytics/next';
@@ -10,7 +10,9 @@ import { Metadata } from 'next';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.NODE_ENV === 'production' ? 'https://vinaykhapare.vercel.app' : 'http://localhost:3000');
+  (process.env.NODE_ENV === 'production'
+    ? 'https://vinaykhapare.vercel.app'
+    : 'http://localhost:3000');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,8 +29,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#030712' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f2ec' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e1110' },
   ],
   viewport: {
     width: 'device-width',
@@ -41,13 +43,13 @@ export const metadata: Metadata = {
     url: 'https://vinaykhapare.vercel.app',
     title: seoData.title,
     description: seoData.description,
-    siteName: `${author.name} Portfolio`,
+    siteName: `${author.name} — Engineering Portfolio`,
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: `${author.name} — Full-Stack Developer Portfolio`,
+        alt: `${author.name} — Full-Stack Developer`,
       },
     ],
   },
@@ -68,14 +70,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  icons: {
-    icon: [
-      { url: '/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicons/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
-    ],
-    apple: [{ url: '/favicons/apple-touch-icon.png', sizes: '120x120', type: 'image/png' }],
   },
 };
 
@@ -115,7 +109,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://vinaykhapare.vercel.app/#website',
       url: 'https://vinaykhapare.vercel.app',
-      name: `${author.name} Portfolio`,
+      name: `${author.name} — Engineering Portfolio`,
       description: seoData.description,
       publisher: {
         '@id': 'https://vinaykhapare.vercel.app/#person',
@@ -150,7 +144,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <script
           dangerouslySetInnerHTML={{ __html: themeScript }}
@@ -161,9 +155,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`text-text bg-bg ${fontVariables} min-h-screen antialiased`}>
-        <Cursor className="hidden dark:lg:block" />
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className={`text-ink-secondary bg-bg ${fontVariables} min-h-screen antialiased`}>
+        <ThemeProvider>
+          <MotionRoot>{children}</MotionRoot>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

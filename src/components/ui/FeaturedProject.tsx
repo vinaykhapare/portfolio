@@ -1,157 +1,133 @@
 'use client';
 
 import { FeaturedProjectType } from '@/lib/types';
-import { cn } from '@/lib/utils/helper';
 
 import LiveWebsitePreview from './LiveWebsitePreview';
 import { Icon } from '@iconify/react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
 
 interface Props extends FeaturedProjectType {
-  align?: 'left' | 'right';
-  index?: number;
+  index: number;
+  variant?: 'lead' | 'index';
 }
 
-const getCategoryLabel = (name: string) => {
-  const lower = name.toLowerCase();
-  if (lower.includes('event')) return 'Full-Stack Web Application';
-  if (lower.includes('mark') || lower.includes('view'))
-    return 'Real-Time Developer Tool';
-  if (lower.includes('charity')) return 'Philanthropy & Cloud Platform';
-  if (lower.includes('note')) return 'Productivity & Management System';
-  return 'Full-Stack Application';
-};
+const LEDGER_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const ProjectSpecs = ({
+  problem,
+  implementation,
+  outcome,
+}: {
+  problem: string;
+  implementation: string;
+  outcome: string;
+}) => (
+  <dl className="space-y-3 text-sm leading-relaxed max-w-[60ch]">
+    <div className="space-y-0.5">
+      <dt className="font-mono text-xs text-ink-muted">Problem</dt>
+      <dd className="text-ink-secondary">{problem}</dd>
+    </div>
+    <div className="space-y-0.5">
+      <dt className="font-mono text-xs text-ink-muted">Implementation</dt>
+      <dd className="text-ink-secondary">{implementation}</dd>
+    </div>
+    <div className="space-y-0.5">
+      <dt className="font-mono text-xs text-ink-muted">Outcome</dt>
+      <dd className="text-ink-secondary">{outcome}</dd>
+    </div>
+  </dl>
+);
 
 const FeaturedProject = ({
-  img,
+  id,
   name,
+  category,
+  year,
   url,
   repo,
-  description,
-  tasks,
+  problem,
+  implementation,
+  outcome,
   tags,
-  align = 'left',
-  index = 0,
+  index,
+  variant = 'index',
 }: Props) => {
-  const isImageRight = align === 'right' || index % 2 === 0;
-  const category = getCategoryLabel(name);
+  const [showPreview, setShowPreview] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const indexLabel = `0${index + 1}`;
+  const previewSrc = `/previews/${id}.webp`;
 
-  return (
-    <motion.article
-      aria-label={`Featured project: ${name}`}
-      className="relative z-10 w-full"
-    >
-      {/* ── Main Showcase Card Container (Zero Overlapping, Layered Depth) ──── */}
-      <div className="group relative rounded-3xl bg-white/95 dark:bg-[#0b0f19]/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] p-6 sm:p-8 lg:p-10 shadow-xl shadow-slate-200/40 dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/5">
-        {/* Top-Edge Hardware Highlight Line */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-3xl bg-gradient-to-r from-transparent via-accent/30 dark:via-white/15 to-transparent"
-        />
-
-        {/* Ambient Corner Backlight (Strictly behind content with -z-10) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-accent/[0.07] blur-3xl -z-10 group-hover:bg-accent/[0.12] transition-colors duration-500"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-sky-500/[0.05] blur-3xl -z-10 group-hover:bg-sky-500/[0.08] transition-colors duration-500"
-        />
-
-        {/* ── Side-by-Side Content Grid (Zero Collision) ───────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* ── Text Details Column ────────────────────────────────────────── */}
-          <div
-            className={cn(
-              'flex flex-col justify-center space-y-5 order-2',
-              isImageRight
-                ? 'lg:col-span-6 lg:order-1'
-                : 'lg:col-span-6 lg:order-2'
-            )}
-          >
-            {/* Metadata Bar */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-accent/10 border border-accent/25 text-accent shadow-sm">
-                0{index + 1}
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
-                {category}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 ml-auto font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Demo
-              </span>
+  if (variant === 'lead') {
+    return (
+      <article
+        aria-label={`Lead project: ${name}`}
+        className="ledger-surface p-6 sm:p-8 hover:border-line-strong focus-within:border-accent transition-colors duration-200 ease-out"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted tabular-nums">
+              <span className="text-accent font-medium">{indexLabel}</span>
+              <span aria-hidden="true">/</span>
+              <span>{category}</span>
+              <span aria-hidden="true">/</span>
+              <span>{year}</span>
             </div>
 
-            {/* Project Title */}
-            <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h3 className="heading-entry text-2xl">
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-accent transition-colors duration-200 inline-flex items-center gap-2 group/title"
+                className="group/title inline-flex items-center gap-1.5 hover:text-accent transition-colors duration-150 ease-out"
               >
                 <span>{name}</span>
-                <span className="text-base text-accent opacity-0 -translate-x-1 group-hover/title:opacity-100 group-hover/title:translate-x-0 transition-all duration-200">
-                  ↗
-                </span>
+                <Icon
+                  icon="lucide:arrow-up-right"
+                  width={18}
+                  height={18}
+                  aria-hidden="true"
+                  className="transition-transform duration-150 ease-out group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"
+                />
               </a>
             </h3>
 
-            {/* Overview Description */}
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              {description}
-            </p>
+            <ProjectSpecs
+              problem={problem}
+              implementation={implementation}
+              outcome={outcome}
+            />
 
-            {/* Architecture & Engineering Highlights Inset Card */}
-            {tasks && (
-              <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] shadow-sm space-y-1.5">
-                <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
-                  <Icon
-                    icon="solar:cpu-bolt-bold-duotone"
-                    width={16}
-                    height={16}
-                  />
-                  <span>Architecture & Key Highlights</span>
-                </div>
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {tasks}
-                </p>
-              </div>
-            )}
-
-            {/* Tech Stack Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
+            <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
               {tags.map((tag) => (
-                <span
+                <li
                   key={tag}
-                  className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 font-mono text-[11px] font-medium hover:border-accent/40 hover:text-accent transition-colors"
+                  className="px-2.5 py-1 rounded bg-surface-recessed font-mono text-xs text-ink-secondary"
                 >
                   {tag}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* Action CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open live demo for ${name}`}
                 className="
-                  inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
-                  font-mono text-xs sm:text-sm font-semibold text-white bg-accent
-                  shadow-md shadow-accent/20 hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/30
-                  active:scale-[0.98] transition-all duration-200
+                  group/cta inline-flex items-center gap-1.5 h-9 px-4 rounded-lg
+                  bg-accent text-accent-ink text-sm font-medium
+                  hover:opacity-90 active:scale-[0.98]
+                  transition-[opacity,transform] duration-150 ease-out
                 "
               >
-                <span>Live Demo</span>
+                <span>Live deployment</span>
                 <Icon
-                  icon="solar:arrow-right-up-linear"
-                  width={16}
-                  height={16}
+                  icon="lucide:arrow-up-right"
+                  width={15}
+                  height={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-150 ease-out group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
                 />
               </a>
 
@@ -160,42 +136,175 @@ const FeaturedProject = ({
                   href={repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${name} source code on GitHub`}
                   className="
-                    inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
-                    font-mono text-xs sm:text-sm font-medium
-                    text-slate-700 dark:text-slate-300 bg-slate-100/90 dark:bg-white/[0.05]
-                    border border-slate-200 dark:border-white/10
-                    hover:border-accent/40 hover:text-accent
-                    active:scale-[0.98] transition-all duration-200
+                    inline-flex items-center gap-1.5 h-9 px-4 rounded-lg
+                    bg-surface border border-line text-sm font-medium text-ink
+                    hover:border-line-strong active:scale-[0.98]
+                    transition-[border-color,transform] duration-150 ease-out
                   "
                 >
-                  <Icon icon="tabler:brand-github" width={18} height={18} />
-                  <span>Source Code</span>
+                  <Icon icon="lucide:github" width={15} height={15} aria-hidden="true" className="text-ink-muted" />
+                  <span>Source</span>
                 </a>
               )}
             </div>
           </div>
 
-          {/* ── Visual Preview Column (Live Website Preview / Dynamic Screenshot) ──── */}
-          <div
-            className={cn(
-              'order-1 w-full',
-              isImageRight
-                ? 'lg:col-span-6 lg:order-2'
-                : 'lg:col-span-6 lg:order-1'
-            )}
-          >
+          <div className="lg:col-span-7 w-full">
             <LiveWebsitePreview
               url={url}
-              fallbackImg={img}
+              previewSrc={previewSrc}
               title={name}
-              priority={index === 0}
+              priority
             />
           </div>
         </div>
+      </article>
+    );
+  }
+
+  return (
+    <article
+      aria-label={`Project: ${name}`}
+      className="
+        group/row relative py-8 first:pt-6 pl-4 -ml-4
+        border-l-2 border-transparent hover:border-accent focus-within:border-accent
+        transition-colors duration-150 ease-out
+      "
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-4 space-y-2">
+          <div className="flex items-center gap-2 font-mono text-xs text-ink-muted tabular-nums">
+            <span className="font-medium text-ink-muted group-hover/row:text-accent group-focus-within/row:text-accent transition-colors duration-150 ease-out">
+              {indexLabel}
+            </span>
+            <span aria-hidden="true">/</span>
+            <span>{year}</span>
+            <span aria-hidden="true">/</span>
+            <span>{category}</span>
+          </div>
+
+          <h3 className="heading-entry">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/title inline-flex items-center gap-1.5 hover:text-accent transition-colors duration-150 ease-out"
+            >
+              <span>{name}</span>
+              <Icon
+                icon="lucide:arrow-up-right"
+                width={16}
+                height={16}
+                aria-hidden="true"
+                className="text-ink-muted group-hover/row:text-accent transition-[color,transform] duration-150 ease-out group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5"
+              />
+            </a>
+          </h3>
+
+          <ul className="flex flex-wrap gap-1.5 pt-2" aria-label="Technologies used">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="px-2 py-0.5 rounded bg-surface-recessed font-mono text-xs text-ink-secondary"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-8 space-y-4">
+          <ProjectSpecs
+            problem={problem}
+            implementation={implementation}
+            outcome={outcome}
+          />
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => setShowPreview((p) => !p)}
+              aria-expanded={showPreview}
+              aria-controls={`preview-drawer-${indexLabel}`}
+              className={`
+                inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg
+                border text-xs font-mono cursor-pointer
+                transition-[background-color,border-color,color] duration-150 ease-out
+                ${
+                  showPreview
+                    ? 'bg-accent-subtle border-accent/40 text-accent font-medium'
+                    : 'bg-surface border-line text-ink hover:border-line-strong'
+                }
+              `}
+            >
+              <Icon
+                icon="lucide:chevron-down"
+                width={14}
+                height={14}
+                aria-hidden="true"
+                className={`transition-transform duration-200 ease-out ${
+                  showPreview ? 'rotate-180 text-accent' : 'text-ink-muted'
+                }`}
+              />
+              <span>{showPreview ? 'Hide preview' : 'Preview'}</span>
+            </button>
+
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link inline-flex items-center gap-1 font-mono text-xs text-ink-secondary hover:text-accent transition-colors duration-150 ease-out"
+            >
+              <span>Open site</span>
+              <Icon
+                icon="lucide:arrow-up-right"
+                width={13}
+                height={13}
+                aria-hidden="true"
+                className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+              />
+            </a>
+
+            {repo && (
+              <a
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-xs text-ink-secondary hover:text-accent transition-colors duration-150 ease-out"
+              >
+                <Icon icon="lucide:github" width={13} height={13} aria-hidden="true" />
+                <span>Source</span>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
-    </motion.article>
+
+      <AnimatePresence initial={false}>
+        {showPreview && (
+          <motion.div
+            id={`preview-drawer-${indexLabel}`}
+            initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.2,
+              ease: LEDGER_EASE,
+            }}
+            className="overflow-hidden"
+          >
+            <div className="pt-6">
+              <LiveWebsitePreview
+                url={url}
+                previewSrc={previewSrc}
+                title={name}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </article>
   );
 };
 

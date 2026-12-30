@@ -4,64 +4,59 @@
 
 @layer base {
   :root {
-    /* Light Theme - Clean, Modern Slate/Sky Palette */
-    --color-bg: #f8fafc;
-    --color-bg-secondary: #ffffff;
-    --color-accent-rgb: 2 132 199;
-    --color-accent: #0284c7;
-    --color-accent-light: rgba(2, 132, 199, 0.08);
-    --color-accent-torch: rgba(14, 165, 233, 0.12);
-    --color-text: #475569;
-    --color-dark-1: #0f172a;
-    --color-dark-2: #1e293b;
-    --color-dark-3: #cbd5e1;
-    --color-border: #e2e8f0;
+    /* Light Theme — Warm Limestone & Deep Viridian Jade */
+    --color-bg: #f4f2ec;
+    --color-surface: #fcfbf8;
+    --color-surface-recessed: #eae6dc;
+    --color-ink: #141615;
+    --color-ink-secondary: #3f4542;
+    --color-ink-muted: #5b635f;
+    --color-border: rgba(20, 22, 21, 0.1);
+    --color-border-strong: rgba(20, 22, 21, 0.22);
+    --color-accent-rgb: 14 107 88;
+    --color-accent: #0e6b58;
+    --color-accent-ink: #fcfbf8;
+    --color-accent-subtle: rgba(14, 107, 88, 0.09);
   }
 
   .dark {
-    /* Dark Theme - Sleek Deep Slate/Midnight (Linear / Vercel Aesthetic) */
-    --color-bg: #030712;
-    --color-bg-secondary: #0b0f19;
-    --color-accent-rgb: 56 189 248;
-    --color-accent: #38bdf8;
-    --color-accent-light: rgba(56, 189, 248, 0.1);
-    --color-accent-torch: rgba(56, 189, 248, 0.12);
-    --color-text: #94a3b8;
-    --color-dark-1: #f8fafc;
-    --color-dark-2: #e2e8f0;
-    --color-dark-3: #1e293b;
-    --color-border: rgba(255, 255, 255, 0.08);
-  }
-
-  @font-face {
-    font-family: 'agustina';
-    src: url('/fonts/Agustina-Signature.otf') format('opentype');
-    font-display: swap;
+    /* Dark Theme — Deep Graphite Slate & Crisp Viridian */
+    --color-bg: #0e1110;
+    --color-surface: #151918;
+    --color-surface-recessed: #1d2321;
+    --color-ink: #f1efe9;
+    --color-ink-secondary: #b4bab6;
+    --color-ink-muted: #8b948f;
+    --color-border: rgba(241, 239, 233, 0.1);
+    --color-border-strong: rgba(241, 239, 233, 0.22);
+    --color-accent-rgb: 52 198 163;
+    --color-accent: #34c6a3;
+    --color-accent-ink: #0b1210;
+    --color-accent-subtle: rgba(52, 198, 163, 0.12);
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-bg text-text font-sans transition-colors duration-300;
+    @apply bg-bg text-ink-secondary font-sans;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.25);
+    background-color: var(--color-accent-subtle);
     color: var(--color-accent);
   }
 
-  /* Accessible focus rings only for keyboard navigation */
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 4px;
   }
 
@@ -70,45 +65,80 @@
   }
 }
 
-/* Glassmorphism & UI Utilities */
 @layer components {
-  .glass-card {
-    @apply bg-white/95 dark:bg-[#0b0f19]/80 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)];
+  .ledger-surface {
+    @apply bg-surface border border-line rounded-xl;
   }
 
-  .glass-pill {
-    @apply bg-slate-100/90 dark:bg-white/[0.05] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08];
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 32px -6px rgba(56, 189, 248, 0.28);
-  }
-
-  .glow-subtle {
-    box-shadow: 0 0 20px -4px rgba(56, 189, 248, 0.15);
-  }
-
-  /* Typography Scale */
   .heading-hero {
-    @apply font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05];
+    @apply font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.025em] leading-[1.05] text-ink;
   }
 
-  .heading-secondary,
-  .h2 {
-    @apply font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-tight;
+  .heading-section {
+    @apply font-display text-3xl sm:text-[2rem] font-normal tracking-[-0.02em] leading-[1.15] text-ink;
   }
 
-  .heading-tertiary,
-  .h3 {
-    @apply font-heading text-lg sm:text-xl md:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  .heading-entry {
+    @apply font-heading text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-ink;
   }
 
-  .section-label {
-    @apply font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-accent;
+  .ledger-index {
+    @apply font-mono text-xs text-accent font-medium tabular-nums;
   }
 }
 
-/* Custom Scrollbar */
+/* Integrated shimmer sweep for the Resume CTA */
+@keyframes resume-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.resume-cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: resume-shimmer 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.dark .resume-cta-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(11, 18, 16, 0.26),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .resume-cta-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -118,10 +148,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
+  background: var(--color-border-strong);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 165, 233, 0.45);
+  background: var(--color-ink-muted);
 }

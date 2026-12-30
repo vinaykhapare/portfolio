@@ -1,233 +1,142 @@
 'use client';
 
 import { heroSection } from '@/lib/content/hero';
+import { author, socialLinks } from '@/lib/content/portfolio';
 import { resumeFileName } from '@/lib/utils/config';
 
-import { Wrapper } from '@/components';
-
 import { Icon } from '@iconify/react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const heroBadges = [
-  { name: 'Full-Stack', icon: 'solar:code-square-bold' },
-  { name: 'React / Next.js', icon: 'logos:nextjs-icon' },
-  { name: 'TypeScript', icon: 'logos:typescript-icon' },
-  { name: 'Node / .NET', icon: 'solar:server-square-bold' },
+const ledgerSpecs = [
+  { label: 'Focus', value: 'Full-Stack Web & Backend APIs' },
+  { label: 'Frontend', value: 'React, Next.js, TypeScript, Tailwind CSS' },
+  { label: 'Backend & Data', value: 'Node.js, Express, .NET, PostgreSQL' },
+  { label: 'Education', value: 'B.Tech Computer Engineering, DKTE' },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
 const Hero = () => {
-  const { subtitle, title, tagline, description, specialText } = heroSection;
+  const { title, tagline, description } = heroSection;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Wrapper
+    <section
       id="hero"
-      className="
-        relative flex flex-col justify-center
-        min-h-[calc(100vh-80px)] pt-28 sm:pt-32 pb-16
-        overflow-hidden
-        px-4 sm:px-6 md:px-8
-      "
+      className="pt-14 pb-20 sm:pt-24 sm:pb-28"
     >
-      {/* Background Ambient Glows - Linear/Vercel Aesthetic */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -left-32 w-[580px] h-[580px] rounded-full bg-accent/10 blur-[140px] dark:bg-accent/[0.08]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-sky-500/10 blur-[130px] dark:bg-sky-400/[0.05]"
-      />
-
-      {/* Subtle modern dot-grid background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.035] dark:opacity-[0.05]"
-        style={{
-          backgroundImage:
-            'radial-gradient(var(--color-accent) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }}
-      />
-
       <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 max-w-4xl space-y-7"
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
       >
-        {/* Availability Badge */}
-        <motion.div variants={itemVariants} className="flex items-center gap-3">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/25 backdrop-blur-md shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="font-mono text-[11px] font-medium tracking-wider text-slate-800 dark:text-slate-200">
-              {specialText}
-            </span>
+        {/* Left Column: Editorial Display & Actions */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-muted tabular-nums">
+            <span className="text-accent font-medium">01</span>
+            <span className="text-ink font-medium">{title}</span>
+            <span aria-hidden="true">/</span>
+            <span>{author.location}</span>
           </div>
 
-          <span className="hidden sm:inline-block font-mono text-xs text-slate-500 dark:text-slate-400">
-            • {subtitle}
-          </span>
-        </motion.div>
-
-        {/* Semantic Single H1 with Gradient Accent */}
-        <motion.div variants={itemVariants} className="space-y-3">
-          <h1 className="heading-hero">
-            <span className="block text-slate-900 dark:text-slate-100 font-extrabold tracking-tight">
-              {title}
-            </span>
-            <span className="block mt-2 bg-gradient-to-r from-accent via-sky-400 to-indigo-400 bg-clip-text text-transparent font-extrabold tracking-tight">
-              {tagline}
-            </span>
+          <h1 className="heading-hero max-w-[18ch]">
+            {tagline}
           </h1>
-        </motion.div>
 
-        {/* Description */}
-        <motion.p
-          variants={itemVariants}
-          className="
-            max-w-2xl
-            text-base sm:text-lg md:text-xl
-            leading-relaxed
-            text-slate-600 dark:text-slate-300
-            font-normal
-          "
-        >
-          {description}
-        </motion.p>
+          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary max-w-[54ch]">
+            {description}
+          </p>
 
-        {/* Tech Stack Badges Strip */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center gap-2 pt-1"
-        >
-          <span className="font-mono text-[11px] tracking-wider uppercase text-slate-500 dark:text-slate-400 mr-2">
-            Focus:
-          </span>
-          {heroBadges.map(({ name, icon }) => (
-            <div
-              key={name}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs font-mono text-slate-700 dark:text-slate-300"
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#projects"
+              className="
+                group/cta inline-flex items-center gap-2 h-11 px-5 rounded-lg
+                bg-accent text-accent-ink text-sm font-medium
+                hover:opacity-90 active:scale-[0.98]
+                transition-[opacity,transform] duration-150 ease-out
+              "
             >
-              <Icon icon={icon} width={14} height={14} className="text-accent" />
-              <span>{name}</span>
-            </div>
-          ))}
-        </motion.div>
+              <span>Selected work</span>
+              <Icon
+                icon="lucide:arrow-down-right"
+                width={16}
+                height={16}
+                aria-hidden="true"
+                className="transition-transform duration-150 ease-out group-hover/cta:translate-x-0.5 group-hover/cta:translate-y-0.5"
+              />
+            </a>
 
-        {/* Dual CTA Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center gap-4 pt-3"
+            <a
+              href={`/${resumeFileName}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                inline-flex items-center gap-2 h-11 px-5 rounded-lg
+                bg-surface border border-line
+                text-sm font-medium text-ink
+                hover:border-line-strong active:scale-[0.98]
+                transition-[border-color,transform] duration-150 ease-out
+              "
+            >
+              <Icon icon="lucide:file-text" width={16} height={16} aria-hidden="true" className="text-ink-muted" />
+              <span>Resume</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column: Engineering Specification Ledger */}
+        <aside
+          aria-label="Current engineering summary"
+          className="lg:col-span-5 ledger-surface overflow-hidden"
         >
-          {/* Primary CTA */}
-          <motion.a
-            href="#projects"
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="
-              inline-flex items-center gap-2.5
-              px-7 py-3.5 rounded-xl
-              font-mono text-sm tracking-wide font-semibold
-              bg-accent text-white
-              shadow-lg shadow-accent/25
-              hover:shadow-xl hover:shadow-accent/40
-              hover:bg-accent/90
-              transition-all duration-200 ease-out
-            "
-          >
-            <span>Explore Projects</span>
-            <Icon icon="solar:arrow-right-up-linear" width={18} height={18} />
-          </motion.a>
+          <div className="flex items-center justify-between px-5 py-3.5 bg-surface-recessed/55 border-b border-line">
+            <span className="font-mono text-xs text-ink font-medium">Engineering ledger</span>
+            <span className="font-mono text-xs text-ink-muted tabular-nums">2026</span>
+          </div>
 
-          {/* Secondary CTA */}
-          <motion.a
-            href={`/${resumeFileName}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="
-              inline-flex items-center gap-2
-              px-6 py-3.5 rounded-xl
-              font-mono text-sm tracking-wide font-medium
-              bg-white/80 dark:bg-slate-900/80
-              border border-slate-200 dark:border-white/10
-              text-slate-800 dark:text-slate-200
-              hover:bg-slate-50 dark:hover:bg-slate-800/80
-              hover:border-accent/40
-              transition-all duration-200 ease-out
-              backdrop-blur-sm
-            "
-          >
-            <Icon icon="solar:document-text-linear" width={18} height={18} className="text-accent" />
-            <span>Resume</span>
-          </motion.a>
+          <dl className="divide-y divide-line px-5">
+            {ledgerSpecs.map(({ label, value }) => (
+              <div
+                key={label}
+                className="py-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
+              >
+                <dt className="font-mono text-xs text-ink-muted shrink-0">
+                  {label}
+                </dt>
+                <dd className="text-sm font-medium text-ink sm:text-right">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-          {/* Contact Link */}
-          <motion.a
-            href="#contact"
-            whileHover={{ x: 3 }}
-            className="
-              inline-flex items-center gap-1.5
-              px-4 py-3.5 rounded-xl
-              font-mono text-sm tracking-wide
-              text-slate-500 hover:text-accent dark:text-slate-400 dark:hover:text-accent
-              transition-colors duration-200
-            "
-          >
-            <span>Get in touch</span>
-            <span>→</span>
-          </motion.a>
-        </motion.div>
+          <div className="flex items-center justify-between px-5 py-3 border-t border-line bg-surface-recessed/35">
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/gh inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary hover:text-accent transition-colors duration-150"
+            >
+              <Icon icon="lucide:github" width={13} height={13} aria-hidden="true" />
+              <span>github.com/vinaykhapare</span>
+              <Icon
+                icon="lucide:arrow-up-right"
+                width={12}
+                height={12}
+                aria-hidden="true"
+                className="transition-transform duration-150 ease-out group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
+              />
+            </a>
+            <a
+              href="#contact"
+              className="font-mono text-xs text-accent hover:underline underline-offset-4"
+            >
+              Contact
+            </a>
+          </div>
+        </aside>
       </motion.div>
-
-      {/* Floating Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="
-          absolute bottom-8 left-1/2 -translate-x-1/2
-          hidden md:flex flex-col items-center gap-2
-        "
-        aria-hidden="true"
-      >
-        <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-slate-500 dark:text-slate-400">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-1 h-6 rounded-full bg-gradient-to-b from-accent to-transparent"
-        />
-      </motion.div>
-    </Wrapper>
+    </section>
   );
 };
 

@@ -1,8 +1,7 @@
 import { ExperienceSectionType } from '@/lib/types/sections';
 
-
 export const experienceSection: ExperienceSectionType = {
-  title: "Where I've worked",
+  title: 'Experience',
   experiences: [
     {
       company: 'Tata Consultancy Services (TCS)',
@@ -11,9 +10,8 @@ export const experienceSection: ExperienceSectionType = {
       started: 'Nov 2026',
       upto: 'Present',
       tasks: [
-        'Working as a System Engineer, contributing to software development and enterprise technology solutions.',
-        'Building and maintaining reliable software solutions while following industry best practices.',
-        'Collaborating with team members to develop, troubleshoot, and improve application functionality.',
+        'Developing and maintaining enterprise application modules as a System Engineer.',
+        'Collaborating with engineering teammates on defect triage, testing, and release tasks.',
       ],
     },
     {
@@ -23,10 +21,8 @@ export const experienceSection: ExperienceSectionType = {
       started: 'Dec 2025',
       upto: 'May 2026',
       tasks: [
-        'Worked in the FinTech domain on banking reconciliation systems for financial transaction processing.',
-        'Developed backend services using .NET and frontend interfaces using React.',
-        'Collaborated with the reconciliation team to ensure accurate matching and validation of banking transactions.',
-        'Debugged issues, implemented new features, and improved application performance.',
+        'Built backend services in .NET and frontend views in React for FinTech banking reconciliation workflows.',
+        'Worked with the reconciliation team to validate transaction matching rules and exception handling across financial records.'
       ],
     },
     {
@@ -36,10 +32,8 @@ export const experienceSection: ExperienceSectionType = {
       started: 'Oct 2024',
       upto: 'Jun 2025',
       tasks: [
-        'Led the CodeChef Campus Chapter and organized coding events, workshops, and competitive programming sessions.',
-        'Conducted technical sessions on Data Structures, Algorithms, and problem-solving strategies.',
-        'Mentored juniors in competitive programming and guided them in coding contests.',
-        'Managed event planning, team coordination, and community engagement to promote coding culture on campus.',
+        'Led the campus chapter and organized programming contests and technical workshops for undergraduate students.',
+        'Taught sessions on data structures, algorithms, and contest problem-solving strategies.',
       ],
     },
   ],

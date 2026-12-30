@@ -1,4 +1,3 @@
-import { motion, MotionProps } from 'framer-motion';
 import { ElementType, HTMLAttributes, ReactNode } from 'react';
 
 interface Props extends HTMLAttributes<HTMLElement> {
@@ -6,7 +5,6 @@ interface Props extends HTMLAttributes<HTMLElement> {
   className?: string;
   children: ReactNode;
   id?: string;
-  animate?: boolean;
 }
 
 const Wrapper = ({
@@ -14,22 +12,16 @@ const Wrapper = ({
   as: Tag = 'section',
   className = '',
   id = '',
-  animate = true,
   ...rest
-}: Props & MotionProps) => {
-  const baseClasses = `py-24 md:py-32 ${className}`;
-
-  // Always use motion — conditionally apply animation props
-  const MotionTag = motion(Tag as ElementType);
-
+}: Props) => {
   return (
-    <MotionTag
+    <Tag
       id={id || undefined}
-      className={baseClasses}
-      {...(animate ? rest : {})}
+      className={`py-16 sm:py-24 border-t border-line ${className}`}
+      {...rest}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 };
 

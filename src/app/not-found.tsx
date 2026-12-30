@@ -1,21 +1,20 @@
-'use client';
 import { Button } from '@/components';
-import { DynamicShowLottie } from '@/components/dynamic/Dynamic';
 import { Layout } from '@/containers';
 
 const NotFound = () => {
   return (
-    <Layout className="grid h-screen place-items-center">
-      <div className="w-full max-w-xl text-center">
-        <DynamicShowLottie path="/lotties/404.json" className="mx-auto" />
-
-        <p className="mt-5 text-3xl capitalize md:text-4xl text-dark-2">
-          page not found
+    <Layout className="flex items-center justify-center py-24">
+      <div className="max-w-md w-full ledger-surface p-8 space-y-4">
+        <span className="font-mono text-xs text-ink-muted tabular-nums">404</span>
+        <h1 className="heading-section">Page not found</h1>
+        <p className="text-sm text-ink-secondary leading-relaxed">
+          The requested route does not exist on this site.
         </p>
-
-        <Button type="link" href="/" size="lg" className="mt-20" sameTab center>
-          go home
-        </Button>
+        <div className="pt-2">
+          <Button type="link" href="/" size="lg" sameTab>
+            Return home
+          </Button>
+        </div>
       </div>
     </Layout>
   );

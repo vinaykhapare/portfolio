@@ -11,25 +11,26 @@ export const author = {
   name: 'Vinay Khapare',
   email: 'vinaykhapareedu@gmail.com',
   location: 'Maharashtra, India',
-  title: 'Full-Stack Developer & Software Engineer',
+  title: 'Full-Stack Developer & System Engineer',
 };
 
 export const seoData = {
-  title: 'Vinay Khapare | Full-Stack Developer & Software Engineer',
+  title: 'Vinay Khapare | Full-Stack Developer & System Engineer',
   description:
-    'Vinay Khapare is a Full-Stack Developer crafting reliable backend architectures, modern web apps with React, Next.js, TypeScript, .NET, and exceptional digital experiences.',
+    'Vinay Khapare is a full-stack developer building web applications, REST APIs, and financial reconciliation workflows with React, Next.js, TypeScript, Node.js, .NET, and PostgreSQL.',
   author: author.name,
   image: '/og-image.jpg',
   url: 'https://vinaykhapare.vercel.app',
   keywords: [
     'Vinay Khapare',
     'Full-Stack Developer',
-    'Frontend Engineer',
+    'System Engineer',
     'Backend Developer',
     'React',
     'Next.js',
     'TypeScript',
     'Node.js',
+    '.NET',
     'Portfolio',
   ],
 };

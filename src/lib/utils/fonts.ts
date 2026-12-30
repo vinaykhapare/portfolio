@@ -1,26 +1,40 @@
-import { Inter, Roboto_Mono, Space_Grotesk } from 'next/font/google';
+import {
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  JetBrains_Mono,
+  Newsreader,
+} from 'next/font/google';
 
-const inter = Inter({
-  variable: '--font-inter',
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: '--font-plex-sans',
   subsets: ['latin'],
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: '--font-plex-mono',
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
 });
 
-const robotoMono = Roboto_Mono({
-  variable: '--font-roboto-mono',
+const newsreader = Newsreader({
+  variable: '--font-newsreader',
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500'],
+  style: ['normal'],
 });
 
-const fontVariables = `${inter.variable} ${spaceGrotesk.variable} ${robotoMono.variable}`;
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-wordmark',
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['500', '600'],
+  style: ['normal'],
+});
+
+const fontVariables = `${ibmPlexSans.variable} ${ibmPlexMono.variable} ${newsreader.variable} ${jetbrainsMono.variable}`;
 
 export default fontVariables;

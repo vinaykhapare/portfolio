@@ -15,18 +15,17 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-      <div className="glass-card p-8 rounded-2xl max-w-md w-full space-y-4">
-        <h2 className="font-heading text-xl font-bold text-slate-900 dark:text-slate-100">
-          Something went wrong
-        </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          An unexpected error occurred while rendering this page.
+    <div className="min-h-screen bg-bg flex items-center justify-center p-6">
+      <div className="ledger-surface p-8 max-w-md w-full space-y-4">
+        <span className="font-mono text-xs text-accent">Runtime error</span>
+        <h2 className="heading-entry">Something went wrong</h2>
+        <p className="text-sm text-ink-secondary leading-relaxed">
+          An unexpected error occurred while rendering this route.
         </p>
         <button
           type="button"
           onClick={() => reset()}
-          className="px-5 py-2.5 rounded-xl bg-accent text-white font-mono text-xs font-semibold hover:bg-accent/90 transition-colors"
+          className="inline-flex items-center justify-center h-9 px-4 rounded-lg bg-accent text-accent-ink text-sm font-medium hover:opacity-90 transition-opacity duration-150 ease-out"
         >
           Try again
         </button>

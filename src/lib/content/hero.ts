@@ -2,14 +2,14 @@ import { HeroSectionType } from '@/lib/types/sections';
 import { resumeFileName } from '@/lib/utils/config';
 
 export const heroSection: HeroSectionType = {
-  subtitle: 'Hi, my name is',
-  title: 'Vinay Khapare.',
-  tagline: 'Crafting reliable systems and seamless web experiences.',
+  subtitle: 'Full-stack engineer · Maharashtra, India',
+  title: 'Vinay Khapare',
+  tagline: 'Full-Stack Development, REST API Design, and System Integration',
   description:
-    "I'm a Full-Stack Developer focused on creating reliable backend systems and clean, user-friendly web experiences.",
-  specialText: 'Open to opportunities',
+    'Full-stack developer building web applications, REST APIs, and relational database systems across React, Next.js, TypeScript, Node.js, .NET, and PostgreSQL.',
+  specialText: 'Full-Stack Software Engineer',
   cta: {
-    title: 'View Resume',
+    title: 'Resume',
     url: `/${resumeFileName}`,
     hideInDesktop: true,
   },

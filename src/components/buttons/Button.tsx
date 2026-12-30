@@ -1,6 +1,3 @@
-'use client';
-
-import { motion, MotionProps } from 'framer-motion';
 import Link from 'next/link';
 import React from 'react';
 
@@ -31,27 +28,20 @@ const buildClasses = (
 ) => {
   const base = `
     inline-flex items-center justify-center gap-2
-    font-mono capitalize rounded-xl
-    border border-accent/40 text-accent font-medium
-    bg-accent/5 hover:bg-accent hover:text-white
-    hover:border-accent hover:shadow-md hover:shadow-accent/20
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
-    active:scale-[0.97]
-    transition-all duration-200 cursor-pointer
+    rounded-lg font-medium
+    bg-accent text-accent-ink
+    hover:opacity-90 active:scale-[0.98]
+    transition-[opacity,transform] duration-150 ease-out cursor-pointer
     w-fit
   `;
 
-  const sizing =
-    size === 'lg'
-      ? 'px-6 py-3 text-sm'
-      : 'px-4 py-2 text-xs sm:text-sm';
-
-  const alignment = center ? 'mx-auto block' : '';
+  const sizing = size === 'lg' ? 'px-5 py-2.5 text-sm h-11' : 'px-4 py-2 text-sm h-9';
+  const alignment = center ? 'mx-auto' : '';
 
   return `${base} ${sizing} ${alignment} ${className}`.trim();
 };
 
-const Button = (props: Props & MotionProps) => {
+const Button = (props: Props) => {
   const {
     className,
     children,
@@ -65,30 +55,26 @@ const Button = (props: Props & MotionProps) => {
   if (props.type === 'link') {
     const { href, sameTab } = props;
     return (
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-        <Link
-          href={href}
-          target={sameTab ? '_self' : '_blank'}
-          rel="noopener noreferrer"
-          className={classes}
-        >
-          {children}
-        </Link>
-      </motion.div>
+      <Link
+        href={href}
+        target={sameTab ? '_self' : '_blank'}
+        rel={sameTab ? undefined : 'noopener noreferrer'}
+        className={classes}
+      >
+        {children}
+      </Link>
     );
   }
 
   if (type === 'button') {
     return (
-      <motion.button
+      <button
         type="button"
         onClick={(props as ActionButtonProps).onClick}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
         className={classes}
       >
         {children}
-      </motion.button>
+      </button>
     );
   }
 

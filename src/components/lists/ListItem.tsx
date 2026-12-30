@@ -6,23 +6,11 @@ type Props = {
 const ListItem = ({ children, className = '' }: Props) => {
   return (
     <li
-      className={`
-        group flex items-start gap-3
-        text-sm md:text-base leading-relaxed
-        text-slate-600 dark:text-slate-300
-        ${className}
-      `}
+      className={`flex items-start gap-3 text-sm sm:text-base leading-relaxed text-ink-secondary ${className}`}
     >
-      {/* Accent marker */}
       <span
-        aria-hidden
-        className="
-          mt-[5px] shrink-0
-          w-1 h-1 rounded-full bg-accent
-          ring-2 ring-accent/20
-          group-hover:ring-accent/40
-          transition-shadow duration-200
-        "
+        aria-hidden="true"
+        className="mt-2.5 shrink-0 w-1.5 h-1.5 bg-accent"
       />
       <span>{children}</span>
     </li>
